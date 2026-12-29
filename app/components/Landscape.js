@@ -1,0 +1,23 @@
+'use client';
+
+import Image from 'next/image';
+
+// Unsplash resizes the photo itself, so phones get a small file and no
+// extra Next.js configuration is needed.
+function unsplashLoader({ src, width }) {
+  return `${src}?auto=format&fit=crop&w=${width}&q=75`;
+}
+
+export default function Landscape({ photo, priority = false, className = '' }) {
+  return (
+    <Image
+      loader={unsplashLoader}
+      src={photo.src}
+      alt=""
+      fill
+      priority={priority}
+      sizes="100vw"
+      className={`landscape object-cover ${className}`}
+    />
+  );
+}

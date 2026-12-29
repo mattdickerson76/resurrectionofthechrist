@@ -6,8 +6,7 @@ export default function VideoGrid({ spacious = false }) {
   const Heading = spacious ? 'h2' : 'h3';
 
   function itemClass(index) {
-    if (spacious) return index === 0 ? 'lg:col-span-2' : '';
-    return index < 2 ? 'lg:col-span-3' : 'lg:col-span-2';
+    return index === 0 ? 'lg:col-span-2' : '';
   }
 
   return (
@@ -15,7 +14,7 @@ export default function VideoGrid({ spacious = false }) {
       className={
         spacious
           ? 'grid gap-x-12 gap-y-20 lg:grid-cols-2'
-          : 'grid gap-x-6 gap-y-12 lg:grid-cols-6'
+          : 'grid gap-x-8 gap-y-14 lg:grid-cols-2'
       }
     >
       {videos.map((video, index) => (
@@ -25,7 +24,7 @@ export default function VideoGrid({ spacious = false }) {
         >
           <Heading
             className={`mb-4 leading-snug ${
-              spacious ? 'text-2xl sm:text-3xl' : 'text-2xl'
+              index === 0 ? 'text-3xl sm:text-4xl' : 'text-2xl sm:text-3xl'
             }`}
           >
             {video.title}
@@ -43,9 +42,7 @@ export default function VideoGrid({ spacious = false }) {
               />
             </div>
             <p
-              className={`mt-3 flex flex-col items-start gap-1 text-base ${
-                spacious ? 'sm:flex-row sm:justify-between' : ''
-              }`}
+              className="mt-3 flex flex-col items-start gap-1 text-base sm:flex-row sm:justify-between"
             >
               <span>Posted by {video.channel}</span>
               <External href={watchUrl(video.id)}>Watch on YouTube</External>

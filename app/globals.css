@@ -7,7 +7,7 @@
     color-scheme: dark;
     scroll-behavior: smooth;
     /* Keeps section headings clear of the sticky header */
-    scroll-padding-top: 8.5rem;
+    scroll-padding-top: 7rem;
   }
 
   body {
@@ -37,21 +37,83 @@
   }
 
   .section {
-    @apply border-t border-edge py-20 sm:py-28;
+    @apply relative py-24 sm:py-36;
   }
 
   .section-title {
-    @apply text-4xl leading-tight sm:text-5xl;
+    @apply text-4xl leading-[1.1] sm:text-6xl;
+  }
+
+  .lede {
+    @apply text-xl leading-relaxed text-linen;
   }
 
   .text-link {
     @apply text-gold underline decoration-gold/40 underline-offset-4 transition-colors hover:text-flame hover:decoration-flame;
   }
 
+  .button {
+    @apply inline-block rounded bg-gold px-7 py-3.5 font-bold text-pitch transition-colors hover:bg-flame;
+  }
+
+  /* A thin line of light that fades at both ends */
+  .light-line {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(226, 169, 74, 0.7) 50%,
+      transparent
+    );
+  }
+
+  /* Warms and deepens the landscape photos */
+  .landscape {
+    filter: sepia(0.35) saturate(1.35) contrast(1.05) brightness(0.8);
+  }
+
+  .hero-shade {
+    background:
+      radial-gradient(ellipse 45% 34% at 70% 50%, rgba(255, 190, 96, 0.34), transparent 75%),
+      linear-gradient(
+        180deg,
+        #070504 0%,
+        rgba(7, 5, 4, 0.8) 22%,
+        rgba(7, 5, 4, 0.5) 44%,
+        rgba(7, 5, 4, 0.12) 57%,
+        rgba(7, 5, 4, 0.62) 70%,
+        rgba(7, 5, 4, 0.82) 84%,
+        #070504 100%
+      );
+  }
+
+  .verse-shade {
+    background: linear-gradient(
+      180deg,
+      #070504 0%,
+      rgba(7, 5, 4, 0.55) 22%,
+      rgba(7, 5, 4, 0.42) 62%,
+      #070504 100%
+    );
+  }
+
   .hero-sky {
     background:
       radial-gradient(ellipse 70% 60% at 50% 85%, rgba(190, 104, 28, 0.32), transparent 70%),
       linear-gradient(180deg, #070504 0%, #0d0805 55%, #1c1007 100%);
+  }
+
+  /* Firelight behind the quotes, dark at the top and bottom edges */
+  .quote-glow {
+    background: radial-gradient(
+      ellipse 65% 42% at 50% 46%,
+      rgba(150, 82, 24, 0.36),
+      transparent 100%
+    );
+  }
+
+  .stone {
+    background: linear-gradient(180deg, #070504, #15100a 18%, #15100a 82%, #070504);
   }
 
   .tomb-light {

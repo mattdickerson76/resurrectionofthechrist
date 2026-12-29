@@ -17,7 +17,7 @@ export default function Countdown() {
 
   if (now !== null && now >= target) {
     return (
-      <p className="mt-10 font-display text-4xl text-flame sm:text-6xl">
+      <p className="font-display text-4xl text-flame sm:text-6xl">
         Part One&apos;s release day has arrived.
       </p>
     );
@@ -38,13 +38,13 @@ export default function Countdown() {
     <div
       role="timer"
       aria-label="Countdown to Part One, May 6, 2027"
-      className="mt-10 w-full max-w-4xl"
+      className="w-full max-w-4xl"
     >
-      <dl className="grid grid-cols-4 divide-x divide-gold/40 border-y border-gold/40 bg-pitch/60 py-5 sm:py-7">
+      <dl className="grid grid-cols-4 divide-x divide-gold/50">
         {units.map(([label, value]) => (
           <div key={label} className="flex flex-col-reverse px-1">
             <dt className="mt-2 text-sm text-linen sm:text-lg">{label}</dt>
-            <dd className="font-display text-3xl leading-none tabular-nums text-flame min-[360px]:text-4xl sm:text-7xl lg:text-8xl">
+            <dd className="font-display text-3xl leading-none tabular-nums text-flame drop-shadow-[0_2px_16px_rgba(0,0,0,0.9)] min-[360px]:text-4xl sm:text-7xl lg:text-8xl">
               {value}
             </dd>
           </div>

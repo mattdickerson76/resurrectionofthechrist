@@ -30,6 +30,11 @@ export const references = [
     url: 'https://www.biblegateway.com/',
     text: 'Full text of the passages in our scripture guide.',
   },
+  {
+    name: 'Tamara Menzi on Unsplash',
+    url: 'https://unsplash.com/@itstamaramenzi',
+    text: 'Photographer of the homepage landscapes, taken in Israel. Not connected to the film.',
+  },
 ];
 
 // Where the quotes on the In Mel's Words page can be checked.
