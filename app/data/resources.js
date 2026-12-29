@@ -32,6 +32,35 @@ export const references = [
   },
 ];
 
+// Where the quotes on the In Mel's Words page can be checked.
+export const quoteSources = [
+  {
+    name: 'The Christian Post',
+    url: 'https://www.christianpost.com/news/mel-gibson-says-resurrection-will-explore-different-realms.html',
+    text: 'Interview, September 2026.',
+  },
+  {
+    name: 'Arroyo Grande with Raymond Arroyo',
+    url: 'https://www.iheart.com/podcast/1119-arroyo-grande-with-raymon-255735098/episode/mel-gibson-on-the-resurrection-of-the-christ-the-power-of-the-passion-342935739/',
+    text: 'Podcast interview with transcript, September 2026.',
+  },
+  {
+    name: 'Variety on The Joe Rogan Experience',
+    url: 'https://variety.com/2025/film/global/mel-gibson-passion-of-the-christ-sequel-production-1236271551/',
+    text: 'Report on Gibson’s January 2025 appearance.',
+  },
+  {
+    name: 'Premier Christian News on The Joe Rogan Experience',
+    url: 'https://premierchristian.news/en/news/article/mel-gibson-joe-rogan-gospels-verifiable-history',
+    text: 'Report on the same appearance.',
+  },
+  {
+    name: 'The Singju Post',
+    url: 'https://singjupost.com/transcript-of-mel-gibson-on-joe-rogan-podcast-2254/',
+    text: 'Transcript of the Joe Rogan episode. Contains strong language.',
+  },
+];
+
 // Each headline with the reporting behind it, newest first.
 export const coverage = [
   {

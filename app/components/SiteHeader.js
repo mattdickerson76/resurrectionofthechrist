@@ -22,7 +22,7 @@ export default function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden gap-5 xl:flex">
+        <nav aria-label="Main" className="hidden gap-4 xl:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}

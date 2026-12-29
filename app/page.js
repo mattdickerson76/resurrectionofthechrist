@@ -3,8 +3,10 @@ import Countdown from './components/Countdown';
 import External from './components/External';
 import GalleryGrid from './components/GalleryGrid';
 import HeroScene from './components/HeroScene';
+import QuoteList from './components/QuoteList';
 import VideoGrid from './components/VideoGrid';
 import { galleryNote, images } from './data/gallery';
+import { quotesNote } from './data/quotes';
 import {
   cast,
   clips,
@@ -56,6 +58,28 @@ function Videos() {
         >
           Open the videos page
         </Link>
+      </div>
+    </section>
+  );
+}
+
+function Quotes() {
+  return (
+    <section id="quotes" className="section hero-sky">
+      <div className="wrap">
+        <h2 className="section-title text-center">In Mel&rsquo;s Words</h2>
+        <p className="mx-auto mb-16 mt-6 max-w-3xl text-center leading-relaxed text-linen">
+          {quotesNote}
+        </p>
+        <QuoteList />
+        <p className="mt-14 text-center">
+          <Link
+            href="/quotes"
+            className="inline-block rounded bg-gold px-6 py-3 font-bold text-pitch transition-colors hover:bg-flame"
+          >
+            Open the quotes page
+          </Link>
+        </p>
       </div>
     </section>
   );
@@ -315,6 +339,7 @@ export default function Home() {
     <main>
       <Hero />
       <Videos />
+      <Quotes />
       <News />
       <Trailers />
       <Gallery />
