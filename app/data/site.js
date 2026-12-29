@@ -6,6 +6,7 @@ export const lastChecked = 'December 29, 2026';
 export const partOneRelease = '2027-05-06T00:00:00-04:00';
 
 export const navLinks = [
+  { href: '/videos', label: 'Videos' },
   { href: '/#news', label: 'News' },
   { href: '/#trailers', label: 'Trailers' },
   { href: '/#cast', label: 'Cast' },

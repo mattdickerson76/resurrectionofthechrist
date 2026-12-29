@@ -30,7 +30,7 @@ export default function SiteFooter() {
           </div>
         </div>
       </div>
-      <div className="wrap flex flex-col gap-6 py-10 text-base lg:flex-row lg:items-center lg:justify-between">
+      <div className="wrap flex flex-col gap-6 py-10 text-base">
         <p>Resurrection of the Christ - Unofficial Fan Site</p>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-3">
           {navLinks.map((link) => (

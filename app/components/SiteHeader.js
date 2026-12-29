@@ -9,7 +9,7 @@ export default function SiteHeader() {
 
   return (
     <header className="border-b border-edge bg-pitch">
-      <div className="wrap flex items-center justify-between gap-4 py-3">
+      <div className="wrap flex max-w-7xl items-center justify-between gap-4 py-3">
         <Link
           href="/#top"
           className="flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:gap-4"

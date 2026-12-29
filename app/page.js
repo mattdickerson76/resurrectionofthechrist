@@ -3,6 +3,7 @@ import Countdown from './components/Countdown';
 import External from './components/External';
 import GalleryGrid from './components/GalleryGrid';
 import HeroScene from './components/HeroScene';
+import VideoGrid from './components/VideoGrid';
 import { galleryNote, images } from './data/gallery';
 import {
   cast,
@@ -15,6 +16,7 @@ import {
   questions,
   readings,
 } from './data/site';
+import { videosNote } from './data/videos';
 
 function Hero() {
   return (
@@ -34,6 +36,26 @@ function Hero() {
         <p className="mt-6 text-xl text-gold">
           until Part One opens on May 6, 2027
         </p>
+      </div>
+    </section>
+  );
+}
+
+function Videos() {
+  return (
+    <section id="videos" className="section bg-tomb">
+      <div className="wrap">
+        <h2 className="section-title">Videos &amp; Interviews</h2>
+        <p className="mb-14 mt-6 max-w-3xl border-l-2 border-gold pl-5 leading-relaxed text-linen">
+          {videosNote}
+        </p>
+        <VideoGrid />
+        <Link
+          href="/videos"
+          className="mt-12 inline-block rounded bg-gold px-6 py-3 font-bold text-pitch transition-colors hover:bg-flame"
+        >
+          Open the videos page
+        </Link>
       </div>
     </section>
   );
@@ -292,6 +314,7 @@ export default function Home() {
   return (
     <main>
       <Hero />
+      <Videos />
       <News />
       <Trailers />
       <Gallery />

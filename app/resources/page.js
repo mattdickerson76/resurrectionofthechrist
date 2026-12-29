@@ -1,6 +1,7 @@
 import External from '../components/External';
 import { coverage, references, resourcesIntro } from '../data/resources';
 import { lastChecked } from '../data/site';
+import { videos, watchUrl } from '../data/videos';
 
 export const metadata = {
   title: 'Resources | Resurrection of the Christ - Unofficial Fan Site',
@@ -58,6 +59,22 @@ export default function ResourcesPage() {
                   </li>
                 ))}
               </ul>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-16">
+        <h2 className="text-3xl sm:text-4xl">Videos</h2>
+        <ul className="mt-6 divide-y divide-edge border-y border-edge">
+          {videos.map((video) => (
+            <li key={video.id} className="py-5">
+              <External href={watchUrl(video.id)} className={sourceLink}>
+                {video.title}
+              </External>
+              <p className="mt-1 text-base">
+                Posted on YouTube by {video.channel}
+              </p>
             </li>
           ))}
         </ul>
