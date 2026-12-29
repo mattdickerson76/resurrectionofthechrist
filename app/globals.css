@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-night text-stone-200 antialiased;
+  }
+
+  a:focus-visible {
+    @apply rounded outline outline-2 outline-offset-4 outline-dawn;
+  }
+}
+
+@layer components {
+  /* Soft sunrise glow rising from the bottom of the hero */
+  .hero-glow {
+    background-image: radial-gradient(
+      ellipse 80% 55% at 50% 100%,
+      rgba(227, 181, 101, 0.22),
+      rgba(227, 181, 101, 0.05) 55%,
+      transparent 75%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
