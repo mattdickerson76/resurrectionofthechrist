@@ -1,20 +1,41 @@
+import { Alegreya_Sans, Marcellus } from 'next/font/google';
 import './globals.css';
 
+const display = Marcellus({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const body = Alegreya_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
+  variable: '--font-body',
+  display: 'swap',
+});
+
+const title = 'Resurrection of the Christ - Unofficial Fan Site';
+const description =
+  'An unofficial, fan-made guide to the two-part film: countdown, news, cast and scripture. Not affiliated with or endorsed by the filmmakers or studios.';
+
 export const metadata = {
-  title: 'Resurrection of the Christ - Unofficial Fan Site',
-  description:
-    'An unofficial, fan-made website. Not affiliated with or endorsed by the official production.',
+  metadataBase: new URL('https://resurrectionofthechrist-beta.vercel.app'),
+  title,
+  description,
+  openGraph: { title, description, url: '/', type: 'website' },
+  twitter: { card: 'summary', title, description },
 };
 
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0c0b0a',
+  themeColor: '#070504',
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>{children}</body>
     </html>
   );

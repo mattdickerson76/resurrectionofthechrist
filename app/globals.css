@@ -6,31 +6,75 @@
   html {
     color-scheme: dark;
     scroll-behavior: smooth;
+    /* Keeps section headings clear of the sticky header */
+    scroll-padding-top: 8.5rem;
   }
 
   body {
-    @apply min-h-screen bg-night text-stone-200 antialiased;
+    @apply bg-pitch font-body text-lg text-ash antialiased;
   }
 
-  a:focus-visible {
-    @apply rounded outline outline-2 outline-offset-4 outline-dawn;
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-linen;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    @apply bg-gold text-pitch;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ffd890;
+    outline-offset: 4px;
   }
 }
 
 @layer components {
-  /* Soft sunrise glow rising from the bottom of the hero */
-  .hero-glow {
-    background-image: radial-gradient(
-      ellipse 80% 55% at 50% 100%,
-      rgba(227, 181, 101, 0.22),
-      rgba(227, 181, 101, 0.05) 55%,
-      transparent 75%
-    );
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .section {
+    @apply border-t border-edge py-20 sm:py-28;
+  }
+
+  .section-title {
+    @apply text-4xl leading-tight sm:text-5xl;
+  }
+
+  .text-link {
+    @apply text-gold underline decoration-gold/40 underline-offset-4 transition-colors hover:text-flame hover:decoration-flame;
+  }
+
+  .hero-sky {
+    background:
+      radial-gradient(ellipse 60% 60% at 76% 78%, rgba(190, 104, 28, 0.32), transparent 70%),
+      linear-gradient(180deg, #070504 0%, #0d0805 55%, #1c1007 100%);
+  }
+
+  .tomb-light {
+    animation: breathe 7s ease-in-out infinite;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .tomb-light {
+    animation: none;
   }
 }
