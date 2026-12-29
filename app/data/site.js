@@ -12,6 +12,8 @@ export const navLinks = [
   { href: '/#scripture', label: 'Scripture' },
   { href: '/#community', label: 'Community' },
   { href: '/#parts', label: 'Part 1 vs 2' },
+  { href: '/gallery', label: 'Gallery' },
+  { href: '/resources', label: 'Resources' },
 ];
 
 // Newest first. Each item becomes a card.

@@ -1,5 +1,9 @@
+import Link from 'next/link';
 import Countdown from './components/Countdown';
+import External from './components/External';
+import GalleryGrid from './components/GalleryGrid';
 import HeroScene from './components/HeroScene';
+import { galleryNote, images } from './data/gallery';
 import {
   cast,
   clips,
@@ -11,14 +15,6 @@ import {
   questions,
   readings,
 } from './data/site';
-
-function External({ href, className = 'text-link', children }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
-      {children}
-    </a>
-  );
-}
 
 function Hero() {
   return (
@@ -65,7 +61,12 @@ function News() {
             </article>
           ))}
         </div>
-        <p className="mt-8 text-base">Last checked {lastChecked}.</p>
+        <p className="mt-8">
+          Last checked {lastChecked}.{' '}
+          <Link href="/resources" className="text-link font-bold">
+            See all our sources
+          </Link>
+        </p>
       </div>
     </section>
   );
@@ -113,9 +114,35 @@ function Trailers() {
   );
 }
 
+function Gallery() {
+  // Only finished images appear here. The gallery page shows every slot.
+  const ready = images.filter((image) => image.src).slice(0, 3);
+  return (
+    <section id="gallery" className="section">
+      <div className="wrap">
+        <h2 className="section-title">Gallery</h2>
+        <p className="mt-5 max-w-2xl leading-relaxed text-linen">
+          {galleryNote}
+        </p>
+        {ready.length > 0 && (
+          <div className="mt-12">
+            <GalleryGrid images={ready} />
+          </div>
+        )}
+        <Link
+          href="/gallery"
+          className="mt-10 inline-block rounded bg-gold px-6 py-3 font-bold text-pitch transition-colors hover:bg-flame"
+        >
+          Open the gallery
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 function Cast() {
   return (
-    <section id="cast" className="section">
+    <section id="cast" className="section bg-tomb">
       <div className="wrap">
         <h2 className="section-title text-center">Cast and characters</h2>
         <dl className="mx-auto mt-14 max-w-4xl space-y-10 sm:space-y-9">
@@ -151,7 +178,7 @@ function Cast() {
 
 function Scripture() {
   return (
-    <section id="scripture" className="section bg-tomb">
+    <section id="scripture" className="section">
       <div className="wrap grid gap-14 lg:grid-cols-[2fr_3fr] lg:gap-20">
         <div>
           <div className="lg:sticky lg:top-40">
@@ -189,7 +216,7 @@ function Scripture() {
 
 function Parts() {
   return (
-    <section id="parts" className="section bg-tomb">
+    <section id="parts" className="section">
       <div className="wrap">
         <h2 className="section-title">Part One vs Part Two</h2>
         <p className="mt-5 max-w-2xl leading-relaxed">
@@ -227,7 +254,7 @@ function Parts() {
 
 function Community() {
   return (
-    <section id="community" className="section">
+    <section id="community" className="section bg-tomb">
       <div className="wrap">
         <h2 className="section-title">Community and discussion</h2>
         <p className="mt-5 max-w-2xl leading-relaxed">
@@ -267,6 +294,7 @@ export default function Home() {
       <Hero />
       <News />
       <Trailers />
+      <Gallery />
       <Cast />
       <Scripture />
       <Community />

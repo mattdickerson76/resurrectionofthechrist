@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { navLinks } from '../data/site';
 
 export default function SiteFooter() {
@@ -19,7 +20,12 @@ export default function SiteFooter() {
               Film titles, names and trademarks belong to their owners and are
               used here only to identify the films we discuss. We do not sell
               tickets or merchandise, and we do not speak for the production.
-              For official information, go to the studio directly.
+              For official information, go to the studio directly. Every source we
+              use is listed on our{' '}
+              <Link href="/resources" className="font-bold underline underline-offset-4">
+                Resources page
+              </Link>
+              .
             </p>
           </div>
         </div>
@@ -28,13 +34,13 @@ export default function SiteFooter() {
         <p>Resurrection of the Christ - Unofficial Fan Site</p>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-3">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="transition-colors hover:text-flame"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
       </div>

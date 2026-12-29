@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { navLinks } from '../data/site';
 
 export default function SiteHeader() {
@@ -9,7 +10,7 @@ export default function SiteHeader() {
   return (
     <header className="border-b border-edge bg-pitch">
       <div className="wrap flex items-center justify-between gap-4 py-3">
-        <a
+        <Link
           href="/#top"
           className="flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:gap-4"
         >
@@ -19,17 +20,17 @@ export default function SiteHeader() {
           <span className="whitespace-nowrap rounded border border-gold px-2 py-1 text-sm font-bold leading-none text-gold">
             Unofficial Fan Site
           </span>
-        </a>
+        </Link>
 
-        <nav aria-label="Main" className="hidden gap-6 lg:flex">
+        <nav aria-label="Main" className="hidden gap-5 xl:flex">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="whitespace-nowrap text-base text-ash transition-colors hover:text-flame"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -38,7 +39,7 @@ export default function SiteHeader() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen(!open)}
-          className="min-h-11 rounded border border-edge px-4 py-2 text-base font-medium text-linen lg:hidden"
+          className="min-h-11 rounded border border-edge px-4 py-2 text-base font-medium text-linen xl:hidden"
         >
           {open ? 'Close' : 'Menu'}
         </button>
@@ -47,18 +48,18 @@ export default function SiteHeader() {
       <nav
         id="mobile-menu"
         aria-label="Mobile"
-        className={`${open ? 'block' : 'hidden'} border-t border-edge lg:hidden`}
+        className={`${open ? 'block' : 'hidden'} border-t border-edge xl:hidden`}
       >
         <ul className="wrap grid grid-cols-2 py-2">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <a
+              <Link
                 href={link.href}
                 onClick={() => setOpen(false)}
                 className="block py-3 text-linen"
               >
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
