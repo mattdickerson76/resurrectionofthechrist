@@ -1,6 +1,5 @@
 import Countdown from './components/Countdown';
 import HeroScene from './components/HeroScene';
-import SiteHeader from './components/SiteHeader';
 import {
   cast,
   clips,
@@ -8,7 +7,6 @@ import {
   comparison,
   crew,
   lastChecked,
-  navLinks,
   news,
   questions,
   readings,
@@ -26,19 +24,19 @@ function Hero() {
   return (
     <section id="top" className="hero-sky relative overflow-hidden">
       <HeroScene />
-      <div className="wrap relative pb-80 pt-14 sm:pb-96 sm:pt-20 lg:flex lg:min-h-[44rem] lg:flex-col lg:justify-center lg:py-20">
-        <h1 className="max-w-2xl text-5xl leading-[1.05] sm:text-7xl">
+      <div className="wrap relative flex flex-col items-center pb-72 pt-12 text-center sm:pb-80 sm:pt-16">
+        <p className="rounded border-2 border-gold bg-pitch px-4 py-2 font-bold leading-none text-gold">
+          Unofficial Fan Site
+        </p>
+        <h1 className="mt-7 text-5xl leading-[1.05] sm:text-7xl">
           Resurrection of the Christ
         </h1>
-        <p className="mt-5 max-w-xl text-xl leading-relaxed text-linen sm:text-2xl">
+        <p className="mt-5 text-xl leading-relaxed text-linen sm:text-2xl">
           The stone is moved. The wait is nearly over.
         </p>
-        <div className="mt-10">
-          <p className="mb-4 text-gold">Part One opens May 6, 2027</p>
-          <Countdown />
-        </div>
-        <p className="mt-10 max-w-xl text-base">
-          This page is made by fans. It is not the film&apos;s official website.
+        <Countdown />
+        <p className="mt-6 text-xl text-gold">
+          until Part One opens on May 6, 2027
         </p>
       </div>
     </section>
@@ -46,34 +44,28 @@ function Hero() {
 }
 
 function News() {
-  const [lead, ...rest] = news;
   return (
     <section id="news" className="section">
       <div className="wrap">
         <h2 className="section-title">Latest news</h2>
-        <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-20">
-          <article>
-            <p className="text-base">{lead.date}</p>
-            <h3 className="mt-3 text-3xl leading-snug sm:text-4xl">{lead.title}</h3>
-            <p className="mt-5 leading-relaxed">{lead.text}</p>
-            <p className="mt-5">
-              <External href={lead.url}>Read it at {lead.source}</External>
-            </p>
-          </article>
-          <div className="divide-y divide-edge border-y border-edge">
-            {rest.map((item) => (
-              <article key={item.title} className="py-7">
-                <p className="text-base">{item.date}</p>
-                <h3 className="mt-1 text-2xl leading-snug">{item.title}</h3>
-                <p className="mt-2 leading-relaxed">{item.text}</p>
-                <p className="mt-3 text-base">
-                  <External href={item.url}>Read it at {item.source}</External>
-                </p>
-              </article>
-            ))}
-          </div>
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {news.map((item) => (
+            <article
+              key={item.title}
+              className="flex flex-col border border-edge bg-tomb p-6 sm:p-8"
+            >
+              <p className="text-base">{item.date}</p>
+              <h3 className="mt-2 text-2xl leading-snug sm:text-3xl">
+                {item.title}
+              </h3>
+              <p className="mb-6 mt-4 leading-relaxed">{item.text}</p>
+              <p className="mt-auto">
+                <External href={item.url}>Read it at {item.source}</External>
+              </p>
+            </article>
+          ))}
         </div>
-        <p className="mt-10 text-base">Last checked {lastChecked}.</p>
+        <p className="mt-8 text-base">Last checked {lastChecked}.</p>
       </div>
     </section>
   );
@@ -197,7 +189,7 @@ function Scripture() {
 
 function Parts() {
   return (
-    <section id="parts" className="section">
+    <section id="parts" className="section bg-tomb">
       <div className="wrap">
         <h2 className="section-title">Part One vs Part Two</h2>
         <p className="mt-5 max-w-2xl leading-relaxed">
@@ -235,7 +227,7 @@ function Parts() {
 
 function Community() {
   return (
-    <section id="community" className="section bg-tomb">
+    <section id="community" className="section">
       <div className="wrap">
         <h2 className="section-title">Community and discussion</h2>
         <p className="mt-5 max-w-2xl leading-relaxed">
@@ -269,62 +261,16 @@ function Community() {
   );
 }
 
-function Footer() {
-  return (
-    <footer>
-      <div id="disclaimer" className="bg-gold text-pitch">
-        <div className="wrap grid gap-6 py-14 sm:py-16 lg:grid-cols-[2fr_3fr] lg:gap-20">
-          <h2 className="text-4xl leading-tight text-pitch sm:text-5xl">
-            This is not the official site
-          </h2>
-          <div className="space-y-4 font-medium leading-relaxed">
-            <p>
-              This is an independent website made by fans. It is not affiliated
-              with, authorized by, endorsed by or sponsored by Mel Gibson, Icon
-              Productions, Lionsgate, or anyone else involved in making or
-              releasing the films.
-            </p>
-            <p>
-              Film titles, names and trademarks belong to their owners and are
-              used here only to identify the films we discuss. We do not sell
-              tickets or merchandise, and we do not speak for the production.
-              For official information, go to the studio directly.
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="wrap flex flex-col gap-6 py-10 text-base lg:flex-row lg:items-center lg:justify-between">
-        <p>Resurrection of the Christ - Unofficial Fan Site</p>
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-3">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="transition-colors hover:text-flame"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-      </div>
-    </footer>
-  );
-}
-
 export default function Home() {
   return (
-    <>
-      <SiteHeader />
-      <main>
-        <Hero />
-        <News />
-        <Trailers />
-        <Cast />
-        <Scripture />
-        <Parts />
-        <Community />
-      </main>
-      <Footer />
-    </>
+    <main>
+      <Hero />
+      <News />
+      <Trailers />
+      <Cast />
+      <Scripture />
+      <Community />
+      <Parts />
+    </main>
   );
 }

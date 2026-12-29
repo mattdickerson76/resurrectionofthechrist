@@ -6,15 +6,15 @@ export const lastChecked = 'December 29, 2026';
 export const partOneRelease = '2027-05-06T00:00:00-04:00';
 
 export const navLinks = [
-  { href: '#news', label: 'News' },
-  { href: '#trailers', label: 'Trailers' },
-  { href: '#cast', label: 'Cast' },
-  { href: '#scripture', label: 'Scripture' },
-  { href: '#parts', label: 'Part 1 vs 2' },
-  { href: '#community', label: 'Community' },
+  { href: '/#news', label: 'News' },
+  { href: '/#trailers', label: 'Trailers' },
+  { href: '/#cast', label: 'Cast' },
+  { href: '/#scripture', label: 'Scripture' },
+  { href: '/#community', label: 'Community' },
+  { href: '/#parts', label: 'Part 1 vs 2' },
 ];
 
-// Newest first. The first item is shown largest.
+// Newest first. Each item becomes a card.
 export const news = [
   {
     date: 'July 1, 2026',

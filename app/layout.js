@@ -1,4 +1,7 @@
 import { Alegreya_Sans, Marcellus } from 'next/font/google';
+import SiteFooter from './components/SiteFooter';
+import SiteHeader from './components/SiteHeader';
+import UnofficialBanner from './components/UnofficialBanner';
 import './globals.css';
 
 const display = Marcellus({
@@ -36,7 +39,15 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
-      <body>{children}</body>
+      <body>
+        {/* Stays on screen while scrolling, on every page */}
+        <div className="sticky top-0 z-50">
+          <UnofficialBanner />
+          <SiteHeader />
+        </div>
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }
