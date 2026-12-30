@@ -1,4 +1,4 @@
-// The hero picture is public/images/hero-empty-tomb.jpg. To replace it, put
+// The hero picture is public/images/hero-tomb-shroud.jpg. To replace it, put
 // a new wide picture there under a new name and update the name in app/page.js.
 //
 // The Scripture photo below was taken in Jerusalem and is free to use under the

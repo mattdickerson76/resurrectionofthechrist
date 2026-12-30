@@ -212,14 +212,16 @@
     .hero-shade {
       background:
         radial-gradient(ellipse 62% 34% at 50% 14%, rgba(7, 5, 4, 0.6), transparent 100%),
+        /* Behind the countdown only, so the shroud in the tomb stays bright */
+        radial-gradient(ellipse 27% 42% at 50% 84%, rgba(7, 5, 4, 0.82) 30%, transparent 100%),
         linear-gradient(
           180deg,
           rgba(7, 5, 4, 0.72) 0%,
           rgba(7, 5, 4, 0.4) 22%,
           rgba(7, 5, 4, 0.06) 37%,
-          rgba(7, 5, 4, 0.06) 50%,
-          rgba(7, 5, 4, 0.55) 66%,
-          rgba(7, 5, 4, 0.82) 84%,
+          rgba(7, 5, 4, 0) 50%,
+          rgba(7, 5, 4, 0.06) 78%,
+          rgba(7, 5, 4, 0.5) 90%,
           #070504 100%
         );
     }

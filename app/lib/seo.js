@@ -5,7 +5,7 @@ export const siteUrl = 'https://www.resurrectionofthechrist.com';
 export const siteName = 'Resurrection of the Christ - Unofficial Fan Site';
 
 const socialImage = {
-  url: '/images/social-card.jpg',
+  url: '/images/social-card-shroud.jpg',
   width: 1200,
   height: 630,
   alt: 'An empty tomb with the stone rolled away and Jerusalem at dawn. Text: Resurrection of the Christ, Unofficial Fan Site.',
