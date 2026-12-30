@@ -9,7 +9,6 @@ export const navLinks = [
   { href: '/videos', label: 'Videos' },
   { href: '/quotes', label: 'Quotes' },
   { href: '/#news', label: 'News' },
-  { href: '/#trailers', label: 'Trailers' },
   { href: '/#scripture', label: 'Scripture' },
   { href: '/#cast', label: 'Cast' },
   { href: '/#community', label: 'Community' },
@@ -47,24 +46,6 @@ export const news = [
     text: 'Jaakko Ohtonen takes over the role Jim Caviezel played in 2004, with Mariela Garriga as Mary Magdalene.',
     source: 'Variety',
     url: 'https://variety.com/2025/film/global/mel-gibson-resurrection-of-the-christ-new-jesus-mary-magdalene-1236552209/',
-  },
-];
-
-// When an official video is out, paste the ID from its YouTube address
-// (the part after "v=") and it will play on the page. Only use videos posted
-// by the studio's own channel.
-export const clips = [
-  {
-    title: 'Part One trailer',
-    status: 'Not confirmed yet',
-    text: 'We have not been able to confirm an official trailer. It will play here once the studio posts one.',
-    youtubeId: '',
-  },
-  {
-    title: 'Behind-the-scenes preview',
-    status: 'Announced for theaters, September 2026',
-    text: 'Announced as an extra for audiences at the 4K re-release of The Passion of the Christ.',
-    youtubeId: '',
   },
 ];
 

@@ -12,7 +12,6 @@ import { heroPhoto, scripturePhoto } from './data/photos';
 import { quotesNote } from './data/quotes';
 import {
   cast,
-  clips,
   communityUrl,
   comparison,
   crew,
@@ -150,48 +149,6 @@ function News() {
             See all our sources
           </Link>
         </p>
-      </div>
-    </section>
-  );
-}
-
-function Trailers() {
-  return (
-    <section id="trailers" className="section">
-      <div className="wrap grid gap-14 lg:grid-cols-[2fr_3fr] lg:gap-24">
-        <div>
-          <h2 className="section-title">Trailers and clips</h2>
-          <p className="mt-8 max-w-md leading-relaxed">
-            <strong className="text-linen">Watch out for fakes.</strong> Many
-            videos labeled as trailers for this film are fan-made concepts, even
-            when the title says &ldquo;official.&rdquo; Check who posted a video
-            before you share it.
-          </p>
-        </div>
-        <div className="space-y-12">
-          {clips.map((clip) => (
-            <article key={clip.title}>
-              {clip.youtubeId && (
-                <div className="mb-6 aspect-video overflow-hidden border border-gold/40 bg-black">
-                  <iframe
-                    className="h-full w-full"
-                    src={`https://www.youtube-nocookie.com/embed/${clip.youtubeId}`}
-                    title={clip.title}
-                    loading="lazy"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allow="encrypted-media; picture-in-picture; fullscreen"
-                    allowFullScreen
-                  />
-                </div>
-              )}
-              <p className="text-gold">{clip.status}</p>
-              <h3 className="mt-1 text-3xl leading-snug sm:text-4xl">
-                {clip.title}
-              </h3>
-              <p className="mt-3 max-w-xl leading-relaxed">{clip.text}</p>
-            </article>
-          ))}
-        </div>
       </div>
     </section>
   );
@@ -433,7 +390,6 @@ export default function Home() {
       <Videos />
       <Quotes />
       <News />
-      <Trailers />
       <Gallery />
       <Scripture />
       <Cast />
