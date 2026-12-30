@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import Countdown from './components/Countdown';
 import External from './components/External';
@@ -8,7 +9,7 @@ import PhotoCredit from './components/PhotoCredit';
 import QuoteList from './components/QuoteList';
 import VideoGrid from './components/VideoGrid';
 import { galleryNote, images } from './data/gallery';
-import { heroPhoto, scripturePhoto } from './data/photos';
+import { scripturePhoto } from './data/photos';
 import { quotesNote } from './data/quotes';
 import {
   cast,
@@ -26,44 +27,44 @@ function Hero() {
   return (
     <section
       id="top"
-      className="relative isolate flex min-h-[calc(100svh-5.75rem)] flex-col overflow-hidden"
+      className="relative isolate flex min-h-[max(34rem,calc(100svh-8rem))] xl:min-h-[max(36rem,calc(100svh-5.75rem))] flex-col overflow-hidden"
     >
-      <div className="arch-stage absolute inset-0 -z-10 overflow-hidden">
-        <div className="arch-frame">
-          <Landscape
-            photo={heroPhoto}
+      <div className="absolute inset-0 -z-10 overflow-hidden">
+        <div className="hero-stage">
+          <Image
+            src="/images/hero-tomb-jerusalem.jpg"
+            alt="An open rock tomb with its round stone rolled aside, among olive trees, with the walls of ancient Jerusalem glowing at dawn"
+            fill
             priority
-            sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
-            className="arch-photo"
+            quality={85}
+            sizes="(max-aspect-ratio: 1/1) 150vh, 100vw"
+            className="hero-image object-cover"
           />
-          <div className="arch-shadow absolute inset-0" />
-          <div className="arch-rays absolute inset-0" />
-          <div className="arch-light absolute inset-0" />
         </div>
         <div className="hero-shade absolute inset-0" />
       </div>
 
-      <div className="wrap flex flex-1 flex-col items-center justify-between gap-48 pb-8 pt-8 text-center sm:gap-56 sm:pt-10">
+      <div className="mx-auto flex w-full max-w-[90rem] flex-1 flex-col items-center justify-between gap-52 px-5 pb-6 pt-7 text-center sm:px-8 sm:pt-9 md:gap-56">
         <div>
-          <p className="inline-block rounded border-2 border-gold bg-pitch px-4 py-2 font-bold leading-none text-gold">
+          <p className="inline-block rounded border-2 border-gold bg-pitch/90 px-4 py-2 font-bold leading-none text-gold">
             Unofficial Fan Site
           </p>
-          <h1 className="mt-5 text-4xl font-semibold leading-none drop-shadow-[0_2px_24px_rgba(0,0,0,1)] min-[380px]:text-[2.75rem] sm:text-6xl xl:text-7xl">
+          <h1 className="hero-title mt-5 text-4xl font-semibold leading-[1.05] min-[380px]:text-[2.6rem] sm:text-6xl xl:text-7xl 2xl:text-[5.25rem]">
             Resurrection of&nbsp;the&nbsp;Christ
           </h1>
-          <p className="mt-5 text-balance text-lg italic leading-relaxed text-linen drop-shadow-[0_1px_6px_rgba(0,0,0,1)] sm:text-2xl">
+          <p className="hero-text mt-4 text-balance text-lg italic leading-relaxed text-linen sm:mt-5 sm:text-2xl">
             The stone is moved. The wait is nearly over.
           </p>
         </div>
 
         <div className="flex w-full flex-col items-center">
           <Countdown />
-          <p className="mt-6 text-lg text-flame sm:text-xl">
+          <p className="hero-text mt-4 text-lg text-flame sm:mt-5 sm:text-xl">
             until Part One opens on May&nbsp;6,&nbsp;2027
           </p>
-          <div className="mt-5">
-            <PhotoCredit photo={heroPhoto} />
-          </div>
+          <p className="hero-text mt-4 text-sm text-linen/80">
+            Hero illustration created with AI
+          </p>
         </div>
       </div>
     </section>

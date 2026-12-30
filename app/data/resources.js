@@ -31,11 +31,6 @@ export const references = [
     text: 'Full text of the passages in our scripture guide.',
   },
   {
-    name: 'Viktor Solomonik on Unsplash',
-    url: 'https://unsplash.com/photos/a-narrow-tunnel-with-steps-leading-up-to-it-hvMsIEo3CW0',
-    text: 'Homepage photo of a stone passage in the Jewish Quarter, Jerusalem. Not connected to the film.',
-  },
-  {
     name: 'George (geox3) on Unsplash',
     url: 'https://unsplash.com/photos/view-through-a-stone-window-opening-to-a-distant-city-r4SXtu4iCTI',
     text: 'Homepage photo of a stone window in Jerusalem. Not connected to the film.',

@@ -43,8 +43,8 @@ export default function Countdown() {
       <dl className="grid grid-cols-4 divide-x divide-gold/50">
         {units.map(([label, value]) => (
           <div key={label} className="flex flex-col-reverse px-1">
-            <dt className="mt-3 font-display text-xs font-medium text-linen min-[360px]:text-sm sm:text-lg">{label}</dt>
-            <dd className="font-display text-3xl font-medium leading-none tabular-nums text-flame drop-shadow-[0_2px_16px_rgba(0,0,0,0.9)] min-[360px]:text-4xl sm:text-7xl lg:text-8xl">
+            <dt className="mt-3 font-display text-xs font-medium hero-text text-linen min-[360px]:text-sm sm:text-lg">{label}</dt>
+            <dd className="font-display text-3xl font-medium leading-none tabular-nums text-flame drop-shadow-[0_2px_16px_rgba(0,0,0,0.9)] min-[360px]:text-4xl sm:text-6xl lg:text-7xl">
               {value}
             </dd>
           </div>
