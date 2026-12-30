@@ -12,7 +12,7 @@ export const navLinks = [
   { href: '/news', label: 'News' },
   { href: '/#scripture', label: 'Scripture' },
   { href: '/#cast', label: 'Cast' },
-  { href: '/#community', label: 'Community' },
+  { href: '/community', label: 'Community' },
   { href: '/#parts', label: 'Part 1 vs 2' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/resources', label: 'Resources' },
@@ -119,8 +119,19 @@ export const comparison = [
   },
 ];
 
-// Paste a link to your Discord, subreddit or forum and a join button appears.
-export const communityUrl = '';
+// Disqus comments, shown on the homepage and on /community.
+export const disqusShortname = 'resurrectionofthechrist';
+
+// These tell Disqus which conversation to show. Keep them the same, even if the
+// site moves to a new address, or the comments will start over in a new thread.
+export const disqusPage = {
+  identifier: 'community',
+  url: 'https://resurrectionofthechrist-beta.vercel.app/community',
+  title: 'Community - Resurrection of the Christ Unofficial Fan Site',
+};
+
+export const communityNote =
+  'Fan discussion about the films, plot theories, possible scenes, and more. Comments are public. This is an unofficial fan site.';
 
 export const questions = [
   'Should the film show what happened between Friday and Sunday, or leave it unseen?',

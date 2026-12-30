@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Countdown from './components/Countdown';
+import DisqusComments from './components/DisqusComments';
 import External from './components/External';
 import GalleryGrid from './components/GalleryGrid';
 import HeroScene from './components/HeroScene';
@@ -15,7 +16,7 @@ import { scripturePhoto } from './data/photos';
 import { quotesNote } from './data/quotes';
 import {
   cast,
-  communityUrl,
+  communityNote,
   comparison,
   crew,
   lastChecked,
@@ -300,15 +301,15 @@ function Community() {
             </li>
           ))}
         </ul>
-        <div className="mt-16">
-          {communityUrl ? (
-            <External href={communityUrl} className="button">
-              Join the discussion
-            </External>
-          ) : (
-            <p>Our discussion board is not open yet. The link will appear here.</p>
-          )}
-        </div>
+        <p className="mb-6 mt-16 max-w-3xl leading-relaxed sm:mt-20">
+          {communityNote}
+        </p>
+        <DisqusComments lazy />
+        <p className="mt-6">
+          <Link href="/community" className="text-link font-bold">
+            Open the full discussion page
+          </Link>
+        </p>
       </div>
     </section>
   );

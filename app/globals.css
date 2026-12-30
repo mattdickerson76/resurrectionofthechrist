@@ -75,6 +75,11 @@
     @apply font-semibold text-linen underline decoration-gold/40 underline-offset-[3px] transition-colors visited:text-ash hover:text-flame hover:decoration-flame;
   }
 
+  /* Without this, browsers paint a white box behind Disqus on a dark site */
+  #disqus_thread {
+    color-scheme: light;
+  }
+
   .button {
     @apply inline-block rounded bg-gold px-7 py-3.5 font-bold text-pitch transition-colors hover:bg-flame;
   }
