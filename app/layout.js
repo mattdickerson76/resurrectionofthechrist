@@ -1,4 +1,5 @@
 import { Cinzel, Lora } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 import JsonLd from './components/JsonLd';
 import SiteFooter from './components/SiteFooter';
 import SiteHeader from './components/SiteHeader';
@@ -45,6 +46,7 @@ export default function RootLayout({ children }) {
         </div>
         {children}
         <SiteFooter />
+        <Analytics />
       </body>
     </html>
   );
