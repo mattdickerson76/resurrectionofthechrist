@@ -32,7 +32,7 @@ function Hero() {
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <div className="hero-stage">
           <Image
-            src="/images/hero-tomb-jerusalem.jpg"
+            src="/images/hero-empty-tomb.jpg"
             alt="An open rock tomb with its round stone rolled aside, among olive trees, with the walls of ancient Jerusalem glowing at dawn"
             fill
             priority
