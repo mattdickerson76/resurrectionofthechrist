@@ -1,4 +1,4 @@
-// Everything you are likely to update lives in this file.
+// News links live in news.js. Most other text you may update is in this file.
 
 export const lastChecked = 'December 29, 2026';
 
@@ -8,45 +8,13 @@ export const partOneRelease = '2027-05-06T00:00:00-04:00';
 export const navLinks = [
   { href: '/videos', label: 'Videos' },
   { href: '/quotes', label: 'Quotes' },
-  { href: '/#news', label: 'News' },
+  { href: '/news', label: 'News' },
   { href: '/#scripture', label: 'Scripture' },
   { href: '/#cast', label: 'Cast' },
   { href: '/#community', label: 'Community' },
   { href: '/#parts', label: 'Part 1 vs 2' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/resources', label: 'Resources' },
-];
-
-// Newest first. Each item becomes a card.
-export const news = [
-  {
-    date: 'July 1, 2026',
-    title: 'The Passion returns to theaters with a look at the sequel',
-    text: 'Lionsgate and Fathom Entertainment announced a remastered 4K run of the 2004 film for September 10 to 17, with a behind-the-scenes preview of Part One attached.',
-    source: 'CBN News',
-    url: 'https://cbn.com/news/entertainment/passion-christ-getting-theatrical-re-release-ahead-highly-anticipated-sequel',
-  },
-  {
-    date: 'May 21, 2026',
-    title: 'Both films get new release dates',
-    text: 'Part One moved from Good Friday to May 6, 2027. Part Two moved a full year, to May 25, 2028.',
-    source: 'Deadline',
-    url: 'https://deadline.com/2026/05/lionsgate-the-resurrection-of-the-christ-new-release-dates-1236918193/',
-  },
-  {
-    date: 'May 21, 2026',
-    title: 'Filming wraps in Italy, and a first image arrives',
-    text: 'The shoot took 134 days, in locations including Rome, Matera and Craco. The first still shows Jaakko Ohtonen as Jesus.',
-    source: 'The Washington Times',
-    url: 'https://www.washingtontimes.com/news/2026/may/22/mel-gibson-unveils-first-look-resurrection-christ-delays-release/',
-  },
-  {
-    date: 'October 2025',
-    title: 'A new cast is revealed',
-    text: 'Jaakko Ohtonen takes over the role Jim Caviezel played in 2004, with Mariela Garriga as Mary Magdalene.',
-    source: 'Variety',
-    url: 'https://variety.com/2025/film/global/mel-gibson-resurrection-of-the-christ-new-jesus-mary-magdalene-1236552209/',
-  },
 ];
 
 export const cast = [

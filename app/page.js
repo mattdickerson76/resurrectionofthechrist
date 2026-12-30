@@ -5,10 +5,12 @@ import External from './components/External';
 import GalleryGrid from './components/GalleryGrid';
 import HeroScene from './components/HeroScene';
 import Landscape from './components/Landscape';
+import NewsList, { TopStory } from './components/NewsList';
 import PhotoCredit from './components/PhotoCredit';
 import QuoteList from './components/QuoteList';
 import VideoGrid from './components/VideoGrid';
 import { galleryNote, images } from './data/gallery';
+import { allNews, homeNews, newsNote } from './data/news';
 import { scripturePhoto } from './data/photos';
 import { quotesNote } from './data/quotes';
 import {
@@ -17,7 +19,6 @@ import {
   comparison,
   crew,
   lastChecked,
-  news,
   questions,
   readings,
 } from './data/site';
@@ -112,43 +113,22 @@ function Quotes() {
 }
 
 function News() {
+  const [topStory, ...stories] = homeNews;
+
   return (
-    <section id="news" className="section stone">
+    <section id="news" className="stone relative py-16 sm:py-24">
       <div className="wrap">
-        <h2 className="section-title">Latest news</h2>
-        <ol className="mt-16 border-l border-gold/40">
-          {news.map((item, index) => (
-            <li
-              key={item.title}
-              className="relative pb-14 pl-7 last:pb-0 sm:pb-20 sm:pl-12 md:grid md:grid-cols-[10rem_1fr] md:gap-10 lg:pl-16"
-            >
-              <span
-                aria-hidden="true"
-                className="absolute -left-[5px] top-2.5 h-[9px] w-[9px] rounded-full bg-gold"
-              />
-              <p className="small text-gold sm:pt-1">{item.date}</p>
-              <div className="mt-2 max-w-2xl md:-mt-1">
-                <h3
-                  className={
-                    index === 0
-                      ? 'text-2xl leading-snug sm:text-4xl sm:leading-tight'
-                      : 'text-xl leading-snug sm:text-2xl'
-                  }
-                >
-                  {item.title}
-                </h3>
-                <p className="mt-4 leading-relaxed">{item.text}</p>
-                <p className="mt-3">
-                  <External href={item.url}>Read it at {item.source}</External>
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-14">
-          Last checked {lastChecked}.{' '}
-          <Link href="/resources" className="text-link font-bold">
-            See all our sources
+        <h2 className="section-title text-center">Latest news</h2>
+        <p className="mt-3 text-center small">{newsNote}</p>
+        <div className="mt-8">
+          <TopStory story={topStory} />
+        </div>
+        <div className="mt-5">
+          <NewsList stories={stories} />
+        </div>
+        <p className="mt-8 text-center">
+          <Link href="/news" className="text-link font-bold">
+            See all {allNews.length} headlines
           </Link>
         </p>
       </div>

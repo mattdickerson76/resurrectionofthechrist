@@ -70,6 +70,11 @@
     @apply text-gold underline decoration-gold/40 underline-offset-4 transition-colors hover:text-flame hover:decoration-flame;
   }
 
+  /* News headlines. Links already opened turn dimmer. */
+  .news-link {
+    @apply font-semibold text-linen underline decoration-gold/40 underline-offset-[3px] transition-colors visited:text-ash hover:text-flame hover:decoration-flame;
+  }
+
   .button {
     @apply inline-block rounded bg-gold px-7 py-3.5 font-bold text-pitch transition-colors hover:bg-flame;
   }

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import External from '../components/External';
 import {
   coverage,
@@ -56,6 +57,13 @@ export default function ResourcesPage() {
 
       <section className="mt-16">
         <h2 className="text-2xl sm:text-3xl">News sources by headline</h2>
+        <p className="mt-4 leading-relaxed">
+          The biggest stories are below. Every article we link to is on our{' '}
+          <Link href="/news" className="text-link font-semibold">
+            News page
+          </Link>
+          .
+        </p>
         <ul className="mt-6 divide-y divide-edge border-y border-edge">
           {coverage.map((story) => (
             <li key={story.title} className="py-7">
