@@ -9,7 +9,7 @@ export default function SiteHeader() {
 
   return (
     <header className="border-b border-edge bg-pitch">
-      <div className="wrap flex max-w-[86rem] items-center justify-between gap-4 py-3">
+      <div className="wrap flex max-w-7xl items-center justify-between gap-4 py-3">
         <Link
           href="/#top"
           className="flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:gap-4"
@@ -22,12 +22,12 @@ export default function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden gap-4 min-[1340px]:flex">
+        <nav aria-label="Main" className="hidden gap-5 xl:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="whitespace-nowrap text-sm text-ash transition-colors hover:text-flame"
+              className="whitespace-nowrap text-[0.9375rem] text-ash transition-colors hover:text-flame"
             >
               {link.label}
             </Link>
@@ -39,7 +39,7 @@ export default function SiteHeader() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen(!open)}
-          className="min-h-11 rounded border border-edge px-4 py-2 text-base font-semibold text-linen min-[1340px]:hidden"
+          className="min-h-11 rounded border border-edge px-4 py-2 text-base font-semibold text-linen xl:hidden"
         >
           {open ? 'Close' : 'Menu'}
         </button>
@@ -48,7 +48,7 @@ export default function SiteHeader() {
       <nav
         id="mobile-menu"
         aria-label="Mobile"
-        className={`${open ? 'block' : 'hidden'} border-t border-edge min-[1340px]:hidden`}
+        className={`${open ? 'block' : 'hidden'} border-t border-edge xl:hidden`}
       >
         <ul className="wrap grid grid-cols-2 py-2">
           {navLinks.map((link) => (

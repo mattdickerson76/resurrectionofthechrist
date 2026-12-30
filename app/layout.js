@@ -1,14 +1,20 @@
-import { Cinzel } from 'next/font/google';
+import { Cinzel, Lora } from 'next/font/google';
 import SiteFooter from './components/SiteFooter';
 import SiteHeader from './components/SiteHeader';
 import UnofficialBanner from './components/UnofficialBanner';
 import './globals.css';
 
-// Cinzel is a free typeface drawn from Roman inscriptions, in the same spirit
-// as Trajan. It is a variable font, so every weight from 400 to 900 is included.
+// Headings: Cinzel, a free typeface drawn from Roman inscriptions.
 const cinzel = Cinzel({
   subsets: ['latin'],
   variable: '--font-cinzel',
+  display: 'swap',
+});
+
+// Body text, quotes and small text: Lora, a book serif that reads easily.
+const lora = Lora({
+  subsets: ['latin'],
+  variable: '--font-lora',
   display: 'swap',
 });
 
@@ -32,7 +38,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={cinzel.variable}>
+    <html lang="en" className={`${cinzel.variable} ${lora.variable}`}>
       <body>
         {/* Stays on screen while scrolling, on every page */}
         <div className="sticky top-0 z-50">

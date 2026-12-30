@@ -37,6 +37,7 @@ function Hero() {
             className="arch-photo"
           />
           <div className="arch-shadow absolute inset-0" />
+          <div className="arch-rays absolute inset-0" />
           <div className="arch-light absolute inset-0" />
         </div>
         <div className="hero-shade absolute inset-0" />
@@ -47,17 +48,17 @@ function Hero() {
           <p className="inline-block rounded border-2 border-gold bg-pitch px-4 py-2 font-bold leading-none text-gold">
             Unofficial Fan Site
           </p>
-          <h1 className="mt-5 text-4xl leading-none drop-shadow-[0_2px_24px_rgba(0,0,0,0.9)] min-[380px]:text-[2.75rem] sm:text-6xl xl:text-7xl">
+          <h1 className="mt-5 text-4xl font-semibold leading-none drop-shadow-[0_2px_24px_rgba(0,0,0,1)] min-[380px]:text-[2.75rem] sm:text-6xl xl:text-7xl">
             Resurrection of&nbsp;the&nbsp;Christ
           </h1>
-          <p className="mt-5 text-xl leading-relaxed text-linen drop-shadow-[0_1px_8px_rgba(0,0,0,1)] sm:text-2xl">
+          <p className="mt-5 text-balance text-lg italic leading-relaxed text-linen drop-shadow-[0_1px_6px_rgba(0,0,0,1)] sm:text-2xl">
             The stone is moved. The wait is nearly over.
           </p>
         </div>
 
         <div className="flex w-full flex-col items-center">
           <Countdown />
-          <p className="mt-5 text-xl text-flame">
+          <p className="mt-6 text-lg text-flame sm:text-xl">
             until Part One opens on May&nbsp;6,&nbsp;2027
           </p>
           <div className="mt-5">
@@ -73,9 +74,9 @@ function Videos() {
   return (
     <section id="videos" className="section">
       <div className="wrap">
-        <div className="mb-14 grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-16">
+        <div className="mb-12 grid gap-6 sm:mb-20 lg:grid-cols-2 lg:items-end lg:gap-16">
           <h2 className="section-title">Videos &amp; Interviews</h2>
-          <p className="border-l-2 border-gold pl-5 leading-relaxed text-linen">
+          <p className="small border-l-2 border-gold pl-5 text-linen">
             {videosNote}
           </p>
         </div>
@@ -95,7 +96,7 @@ function Quotes() {
     <section id="quotes" className="section quote-glow">
       <div className="wrap">
         <h2 className="section-title text-center">In Mel&rsquo;s Words</h2>
-        <p className="mx-auto mb-20 mt-6 max-w-3xl text-center leading-relaxed text-linen">
+        <p className="small mx-auto mb-16 mt-6 max-w-2xl text-center text-linen sm:mb-24">
           {quotesNote}
         </p>
         <QuoteList />
@@ -118,19 +119,19 @@ function News() {
           {news.map((item, index) => (
             <li
               key={item.title}
-              className="relative pb-14 pl-7 last:pb-0 sm:pl-12 md:grid md:grid-cols-[10rem_1fr] md:gap-10 lg:pl-16"
+              className="relative pb-14 pl-7 last:pb-0 sm:pb-20 sm:pl-12 md:grid md:grid-cols-[10rem_1fr] md:gap-10 lg:pl-16"
             >
               <span
                 aria-hidden="true"
                 className="absolute -left-[5px] top-2.5 h-[9px] w-[9px] rounded-full bg-gold"
               />
-              <p className="text-gold">{item.date}</p>
+              <p className="small text-gold sm:pt-1">{item.date}</p>
               <div className="mt-2 max-w-2xl md:-mt-1">
                 <h3
                   className={
                     index === 0
-                      ? 'text-3xl leading-tight sm:text-5xl sm:leading-tight'
-                      : 'text-2xl leading-snug sm:text-3xl'
+                      ? 'text-2xl leading-snug sm:text-4xl sm:leading-tight'
+                      : 'text-xl leading-snug sm:text-2xl'
                   }
                 >
                   {item.title}
@@ -162,8 +163,8 @@ function Gallery() {
       <div className="wrap">
         <div className="light-line" />
         <div className="grid items-center gap-8 py-12 lg:grid-cols-[auto_1fr_auto] lg:gap-14">
-          <h2 className="text-4xl sm:text-5xl">Gallery</h2>
-          <p className="max-w-xl leading-relaxed text-linen">{galleryNote}</p>
+          <h2 className="text-3xl sm:text-4xl">Gallery</h2>
+          <p className="small max-w-xl text-linen">{galleryNote}</p>
           <p>
             <Link href="/gallery" className="button">
               Open the gallery
@@ -185,11 +186,11 @@ function Verse() {
   return (
     <div className="wrap grid items-center gap-6 lg:grid-cols-[6fr_5fr] lg:gap-4">
       <figure className="relative z-10 text-center lg:text-left">
-        <blockquote className="font-display text-4xl leading-tight text-linen sm:text-6xl sm:leading-[1.15]">
+        <blockquote className="text-balance text-3xl leading-snug text-linen sm:text-5xl sm:leading-snug">
           &ldquo;Why seek ye the living among the dead? He is not here, but is
           risen.&rdquo;
         </blockquote>
-        <figcaption className="mt-8 text-xl text-flame">
+        <figcaption className="mt-8 text-lg text-flame">
           Luke 24:5-6, King James Version
         </figcaption>
       </figure>
@@ -222,7 +223,7 @@ function Scripture() {
             are a reading guide, not a list of confirmed scenes.
           </p>
         </div>
-        <ol className="mt-16 grid gap-x-16 gap-y-12 md:grid-cols-2 lg:gap-x-24">
+        <ol className="mt-16 grid gap-x-16 gap-y-10 sm:gap-y-16 md:grid-cols-2 lg:gap-x-28">
           {readings.map((reading, index) => (
             <li
               key={reading.ref}
@@ -232,7 +233,7 @@ function Scripture() {
                   : ''
               }
             >
-              <h3 className="text-3xl">{reading.moment}</h3>
+              <h3 className="text-xl sm:text-2xl">{reading.moment}</h3>
               <p className="mt-2 leading-relaxed">{reading.text}</p>
               <p className="mt-2">
                 <External
@@ -257,9 +258,9 @@ function Cast() {
         <h2 className="section-title text-center">Cast and characters</h2>
         <dl className="mt-20">
           <div className="mx-auto max-w-3xl text-center">
-            <dt className="text-2xl text-gold">{lead.role}</dt>
+            <dt className="text-lg text-gold sm:text-xl">{lead.role}</dt>
             <dd className="mt-2">
-              <span className="block font-display text-5xl leading-none text-linen sm:text-7xl">
+              <span className="block font-display text-4xl font-medium leading-tight text-linen sm:text-6xl">
                 {lead.actor}
               </span>
               <span className="mt-5 block">{lead.note}</span>
@@ -271,14 +272,14 @@ function Cast() {
                 key={person.role}
                 className="text-center sm:grid sm:grid-cols-2 sm:gap-10 sm:text-left"
               >
-                <dt className="text-xl text-gold sm:pt-1 sm:text-right">
+                <dt className="text-gold sm:pt-1.5 sm:text-right">
                   {person.role}
                 </dt>
                 <dd>
-                  <span className="block font-display text-3xl leading-tight text-linen">
+                  <span className="block font-display text-xl font-medium leading-tight text-linen sm:text-2xl">
                     {person.actor}
                   </span>
-                  <span className="mx-auto mt-2 block max-w-xs text-base sm:mx-0">
+                  <span className="mx-auto mt-2 block max-w-xs small sm:mx-0">
                     {person.note}
                   </span>
                 </dd>
@@ -290,8 +291,8 @@ function Cast() {
         <dl className="mx-auto grid max-w-4xl gap-6 pt-10 text-center sm:grid-cols-3">
           {crew.map((person) => (
             <div key={person.job}>
-              <dt className="text-base">{person.job}</dt>
-              <dd className="mt-1 text-xl text-linen">{person.name}</dd>
+              <dt className="small">{person.job}</dt>
+              <dd className="mt-1 text-lg text-linen">{person.name}</dd>
             </div>
           ))}
         </dl>
@@ -313,7 +314,7 @@ function Community() {
           {questions.map((question, index) => (
             <li
               key={question}
-              className={`max-w-3xl font-display text-3xl leading-snug text-linen sm:text-4xl sm:leading-snug ${
+              className={`max-w-2xl text-pretty text-xl italic leading-relaxed text-linen sm:text-3xl sm:leading-relaxed ${
                 index % 2 === 1 ? 'lg:ml-auto lg:text-right' : ''
               }`}
             >
@@ -356,16 +357,16 @@ function Parts() {
               className="gate px-9 pb-10 pt-28 text-center sm:px-14 sm:pt-36"
             >
               <h3>
-                <span className="block text-7xl leading-none text-gold lg:text-8xl">
+                <span className="block text-6xl leading-none text-gold lg:text-7xl">
                   {part.year}
                 </span>
-                <span className="mt-3 block text-3xl">{part.name}</span>
+                <span className="mt-3 block text-2xl">{part.name}</span>
               </h3>
               <dl className="mt-10 space-y-6">
                 {comparison.map((row) => (
                   <div key={row.label} className="md:min-h-[5.5rem]">
-                    <dt className="text-base">{row.label}</dt>
-                    <dd className="text-balance text-xl leading-snug text-linen">
+                    <dt className="small">{row.label}</dt>
+                    <dd className="text-balance text-lg leading-snug text-linen">
                       {row[part.key]}
                     </dd>
                   </div>
@@ -374,7 +375,7 @@ function Parts() {
             </article>
           ))}
         </div>
-        <p className="mt-12 text-center text-base">
+        <p className="mt-12 text-center small">
           Dates are the announced US dates and can change. Last checked{' '}
           {lastChecked}.
         </p>

@@ -10,8 +10,8 @@ export const metadata = {
 export default function GalleryPage() {
   return (
     <main className="wrap py-16 sm:py-24">
-      <h1 className="text-5xl leading-tight sm:text-6xl">Gallery</h1>
-      <p className="mb-14 mt-6 max-w-2xl text-xl leading-relaxed text-linen">
+      <h1 className="text-4xl leading-tight sm:text-5xl">Gallery</h1>
+      <p className="mb-14 mt-6 max-w-2xl text-lg leading-relaxed text-linen sm:text-xl sm:leading-relaxed">
         {galleryNote}
       </p>
       <GalleryGrid images={images} featureFirst />

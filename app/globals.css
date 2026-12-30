@@ -11,14 +11,13 @@
   }
 
   body {
-    /* Medium weight keeps Cinzel's thin strokes readable at text sizes */
-    @apply bg-pitch font-body text-lg font-medium text-ash antialiased;
+    @apply bg-pitch font-body text-base text-ash antialiased sm:text-[1.0625rem];
   }
 
   h1,
   h2,
   h3 {
-    @apply font-display text-linen;
+    @apply font-display font-medium text-linen;
     text-wrap: balance;
   }
 
@@ -38,15 +37,33 @@
   }
 
   .section {
-    @apply relative py-24 sm:py-36;
+    @apply relative py-20 sm:py-40;
   }
 
   .section-title {
-    @apply text-4xl leading-[1.1] sm:text-6xl;
+    @apply text-3xl leading-tight sm:text-5xl sm:leading-tight;
   }
 
   .lede {
-    @apply text-xl leading-relaxed text-linen;
+    @apply text-lg leading-relaxed text-linen sm:text-xl sm:leading-relaxed;
+  }
+
+  /* Captions, credits and labels */
+  .small {
+    @apply text-sm leading-relaxed sm:text-[0.9375rem];
+  }
+
+  /* A grid on larger screens. On phones, one row that swipes sideways, with
+     the edge of the next item showing. */
+  .swipe {
+    @apply relative -mx-5 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-5 sm:-mx-8 sm:px-8 md:mx-0 md:grid md:overflow-visible md:p-0;
+    scroll-padding-inline: 1.25rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(226, 169, 74, 0.7) rgba(226, 169, 74, 0.12);
+  }
+
+  .swipe > li {
+    @apply w-[82%] shrink-0 snap-start sm:w-[60%] md:w-auto;
   }
 
   .text-link {
@@ -82,6 +99,8 @@
     width: max(100cqw, 145cqh);
     aspect-ratio: 3 / 2;
     transform: translateX(-52%);
+    transform-origin: 55% 40%;
+    animation: approach 40s ease-out both;
   }
 
   @media (min-aspect-ratio: 1 / 1) {
@@ -104,6 +123,28 @@
     animation: glow 9s ease-in-out infinite;
   }
 
+  /* Soft shafts of light falling from the arch onto the stones */
+  .arch-rays {
+    background: conic-gradient(
+      from 90deg at 55% 32%,
+      transparent 18deg,
+      rgba(255, 214, 140, 0.3) 28deg,
+      transparent 38deg,
+      rgba(255, 214, 140, 0.24) 55deg,
+      transparent 66deg,
+      rgba(255, 214, 140, 0.34) 88deg,
+      transparent 101deg,
+      rgba(255, 214, 140, 0.26) 118deg,
+      transparent 131deg,
+      rgba(255, 214, 140, 0.3) 146deg,
+      transparent 160deg
+    );
+    filter: blur(10px);
+    mix-blend-mode: screen;
+    -webkit-mask-image: radial-gradient(ellipse 42% 62% at 55% 32%, #000 20%, transparent 100%);
+    mask-image: radial-gradient(ellipse 42% 62% at 55% 32%, #000 20%, transparent 100%);
+  }
+
   .arch-shadow {
     background:
       radial-gradient(ellipse 5% 7% at 38% 32%, rgba(40, 22, 10, 0.92) 40%, transparent 100%),
@@ -119,11 +160,14 @@
     background: linear-gradient(
       180deg,
       #070504 0%,
-      rgba(7, 5, 4, 0.62) 20%,
-      rgba(7, 5, 4, 0) 38%,
-      rgba(7, 5, 4, 0) 56%,
-      rgba(7, 5, 4, 0.66) 74%,
-      rgba(7, 5, 4, 0.78) 88%,
+      rgba(7, 5, 4, 0.78) 20%,
+      rgba(7, 5, 4, 0.1) 36%,
+      rgba(7, 5, 4, 0) 46%,
+      rgba(7, 5, 4, 0.1) 53%,
+      rgba(7, 5, 4, 0.34) 61%,
+      rgba(7, 5, 4, 0.66) 70%,
+      rgba(7, 5, 4, 0.78) 77%,
+      rgba(7, 5, 4, 0.88) 88%,
       #070504 100%
     );
   }
@@ -189,6 +233,15 @@
   }
 }
 
+@keyframes approach {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 1.07;
+  }
+}
+
 @keyframes glow {
   0%,
   100% {
@@ -215,6 +268,7 @@
   }
 
   .tomb-light,
+  .arch-frame,
   .arch-light {
     animation: none;
   }
