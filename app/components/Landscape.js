@@ -8,7 +8,12 @@ function unsplashLoader({ src, width }) {
   return `${src}?auto=format&fit=crop&w=${width}&q=75`;
 }
 
-export default function Landscape({ photo, priority = false, className = '' }) {
+export default function Landscape({
+  photo,
+  priority = false,
+  sizes = '100vw',
+  className = '',
+}) {
   return (
     <Image
       loader={unsplashLoader}
@@ -16,8 +21,8 @@ export default function Landscape({ photo, priority = false, className = '' }) {
       alt=""
       fill
       priority={priority}
-      sizes="100vw"
-      className={`landscape object-cover ${className}`}
+      sizes={sizes}
+      className={`object-cover ${className}`}
     />
   );
 }

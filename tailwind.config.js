@@ -13,8 +13,9 @@ module.exports = {
         ash: '#b9a995',
       },
       fontFamily: {
-        display: ['var(--font-display)', 'Georgia', 'serif'],
-        body: ['var(--font-body)', 'system-ui', 'sans-serif'],
+        // Headings and body text both use Cinzel.
+        display: ['var(--font-cinzel)', 'Georgia', 'serif'],
+        body: ['var(--font-cinzel)', 'Georgia', 'serif'],
       },
     },
   },

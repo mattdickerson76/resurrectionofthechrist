@@ -29,20 +29,29 @@ function Hero() {
       id="top"
       className="relative isolate flex min-h-[calc(100svh-5.75rem)] flex-col overflow-hidden"
     >
-      <div className="absolute inset-0 -z-10">
-        <Landscape photo={heroPhoto} priority className="object-[72%_100%]" />
+      <div className="arch-stage absolute inset-0 -z-10 overflow-hidden">
+        <div className="arch-frame">
+          <Landscape
+            photo={heroPhoto}
+            priority
+            sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
+            className="arch-photo"
+          />
+          <div className="arch-shadow absolute inset-0" />
+          <div className="arch-light absolute inset-0" />
+        </div>
         <div className="hero-shade absolute inset-0" />
       </div>
 
-      <div className="wrap flex flex-1 flex-col items-center justify-between gap-32 pb-8 pt-10 text-center sm:gap-40 sm:pt-14">
+      <div className="wrap flex flex-1 flex-col items-center justify-between gap-48 pb-8 pt-8 text-center sm:gap-56 sm:pt-10">
         <div>
-          <p className="inline-block rounded border-2 border-gold bg-pitch/80 px-4 py-2 font-bold leading-none text-gold">
+          <p className="inline-block rounded border-2 border-gold bg-pitch px-4 py-2 font-bold leading-none text-gold">
             Unofficial Fan Site
           </p>
-          <h1 className="mt-6 text-5xl leading-none drop-shadow-[0_2px_24px_rgba(0,0,0,0.8)] sm:text-7xl lg:text-8xl">
+          <h1 className="mt-5 text-4xl leading-none drop-shadow-[0_2px_24px_rgba(0,0,0,0.9)] min-[380px]:text-[2.75rem] sm:text-6xl xl:text-7xl">
             Resurrection of&nbsp;the&nbsp;Christ
           </h1>
-          <p className="mt-6 text-xl leading-relaxed text-linen drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)] sm:text-2xl">
+          <p className="mt-5 text-xl leading-relaxed text-linen drop-shadow-[0_1px_8px_rgba(0,0,0,1)] sm:text-2xl">
             The stone is moved. The wait is nearly over.
           </p>
         </div>
@@ -52,7 +61,7 @@ function Hero() {
           <p className="mt-5 text-xl text-flame">
             until Part One opens on May&nbsp;6,&nbsp;2027
           </p>
-          <div className="mt-6">
+          <div className="mt-5">
             <PhotoCredit photo={heroPhoto} />
           </div>
         </div>
@@ -217,13 +226,9 @@ function Gallery() {
 
 function Verse() {
   return (
-    <div className="relative isolate flex min-h-[34rem] items-center overflow-hidden sm:min-h-[46rem]">
-      <div className="absolute inset-0 -z-10">
-        <Landscape photo={scripturePhoto} className="object-[30%_60%]" />
-        <div className="verse-shade absolute inset-0" />
-      </div>
-      <figure className="wrap py-24 text-center">
-        <blockquote className="mx-auto max-w-4xl text-balance font-display text-4xl leading-tight text-linen drop-shadow-[0_2px_20px_rgba(0,0,0,0.9)] sm:text-6xl sm:leading-tight">
+    <div className="wrap grid items-center gap-6 lg:grid-cols-[6fr_5fr] lg:gap-4">
+      <figure className="relative z-10 text-center lg:text-left">
+        <blockquote className="font-display text-4xl leading-tight text-linen sm:text-6xl sm:leading-[1.15]">
           &ldquo;Why seek ye the living among the dead? He is not here, but is
           risen.&rdquo;
         </blockquote>
@@ -231,8 +236,18 @@ function Verse() {
           Luke 24:5-6, King James Version
         </figcaption>
       </figure>
-      <div className="absolute inset-x-0 bottom-4 text-center">
-        <PhotoCredit photo={scripturePhoto} />
+      <div>
+        <div className="relative mx-auto aspect-[3/4] w-full max-w-lg">
+          <Landscape
+            photo={scripturePhoto}
+            sizes="(min-width: 1024px) 512px, 100vw"
+            className="window-photo"
+          />
+          <div className="window-light absolute inset-0" />
+        </div>
+        <div className="text-center">
+          <PhotoCredit photo={scripturePhoto} />
+        </div>
       </div>
     </div>
   );
@@ -374,23 +389,26 @@ function Parts() {
             One story, two films, and just over a year between them.
           </p>
         </div>
-        <div className="mt-16 grid gap-16 md:grid-cols-2 md:gap-0 md:divide-x md:divide-gold/40">
+        <div className="mt-16 grid gap-16 md:grid-cols-2 md:gap-10 lg:gap-16">
           {[
             { key: 'one', name: 'Part One', year: '2027' },
             { key: 'two', name: 'Part Two', year: '2028' },
           ].map((part) => (
-            <article key={part.key} className="md:first:pr-14 md:last:pl-14">
+            <article
+              key={part.key}
+              className="gate px-9 pb-10 pt-28 text-center sm:px-14 sm:pt-36"
+            >
               <h3>
-                <span className="block text-7xl leading-none text-gold sm:text-8xl">
+                <span className="block text-7xl leading-none text-gold lg:text-8xl">
                   {part.year}
                 </span>
                 <span className="mt-3 block text-3xl">{part.name}</span>
               </h3>
-              <dl className="mt-8 space-y-5">
+              <dl className="mt-10 space-y-6">
                 {comparison.map((row) => (
-                  <div key={row.label} className="md:min-h-20">
+                  <div key={row.label} className="md:min-h-[5.5rem]">
                     <dt className="text-base">{row.label}</dt>
-                    <dd className="text-xl leading-snug text-linen">
+                    <dd className="text-balance text-xl leading-snug text-linen">
                       {row[part.key]}
                     </dd>
                   </div>

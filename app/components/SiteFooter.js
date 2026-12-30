@@ -9,7 +9,7 @@ export default function SiteFooter() {
           <h2 className="text-4xl leading-tight text-pitch sm:text-5xl">
             This is not the official site
           </h2>
-          <div className="space-y-4 font-medium leading-relaxed">
+          <div className="space-y-4 font-semibold leading-relaxed">
             <p>
               This is an independent website made by fans. It is not affiliated
               with, authorized by, endorsed by or sponsored by Mel Gibson, Icon

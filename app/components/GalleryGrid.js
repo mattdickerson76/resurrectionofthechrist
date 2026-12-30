@@ -45,7 +45,7 @@ export default function GalleryGrid({ images, featureFirst = false }) {
                 <span className="block font-display text-xl text-linen">
                   {image.title}
                 </span>
-                <span className="mt-1 block font-medium text-linen">
+                <span className="mt-1 block font-semibold text-linen">
                   {image.credit}
                 </span>
                 <External

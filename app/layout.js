@@ -1,20 +1,14 @@
-import { Alegreya_Sans, Marcellus } from 'next/font/google';
+import { Cinzel } from 'next/font/google';
 import SiteFooter from './components/SiteFooter';
 import SiteHeader from './components/SiteHeader';
 import UnofficialBanner from './components/UnofficialBanner';
 import './globals.css';
 
-const display = Marcellus({
+// Cinzel is a free typeface drawn from Roman inscriptions, in the same spirit
+// as Trajan. It is a variable font, so every weight from 400 to 900 is included.
+const cinzel = Cinzel({
   subsets: ['latin'],
-  weight: '400',
-  variable: '--font-display',
-  display: 'swap',
-});
-
-const body = Alegreya_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-body',
+  variable: '--font-cinzel',
   display: 'swap',
 });
 
@@ -38,7 +32,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={cinzel.variable}>
       <body>
         {/* Stays on screen while scrolling, on every page */}
         <div className="sticky top-0 z-50">
