@@ -60,9 +60,6 @@ function Hero() {
 
         <div className="flex w-full flex-col items-center">
           <Countdown />
-          <p className="hero-text mt-4 text-lg text-flame sm:mt-5 sm:text-xl">
-            until Part One opens on May&nbsp;6,&nbsp;2027
-          </p>
           <p className="hero-text mt-4 text-sm text-linen/80">
             Hero illustration created with AI
           </p>

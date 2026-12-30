@@ -3,53 +3,67 @@
 import { useEffect, useState } from 'react';
 import { partOneRelease } from '../data/site';
 
-const target = new Date(partOneRelease).getTime();
+const DAY = 24 * 60 * 60 * 1000;
+
+const easternDate = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/New_York',
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+});
+
+// Calendar days from today's date in US Eastern time to the release date.
+// Comparing dates, not hours, keeps daylight saving changes from shifting it.
+function daysUntilRelease() {
+  const parts = {};
+  for (const { type, value } of easternDate.formatToParts(new Date())) {
+    parts[type] = Number(value);
+  }
+  const today = Date.UTC(parts.year, parts.month - 1, parts.day);
+  const [year, month, day] = partOneRelease.split('-').map(Number);
+  return Math.round((Date.UTC(year, month - 1, day) - today) / DAY);
+}
 
 export default function Countdown() {
   // Starts empty so the server and browser render the same thing.
-  const [now, setNow] = useState(null);
+  const [days, setDays] = useState(null);
 
   useEffect(() => {
-    setNow(Date.now());
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
+    const update = () => setDays(daysUntilRelease());
+    update();
+    // Changes at midnight Eastern on a page left open, and right away when a
+    // visitor comes back to the tab.
+    const id = setInterval(update, 30 * 1000);
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener('visibilitychange', update);
+    };
   }, []);
 
-  if (now !== null && now >= target) {
+  if (days !== null && days <= 0) {
     return (
-      <p className="font-display text-4xl text-flame sm:text-6xl">
-        Part One&apos;s release day has arrived.
+      <p className="hero-title font-display text-4xl text-flame sm:text-6xl">
+        {days === 0
+          ? 'Part One opens today'
+          : 'Part One is now in theaters'}
       </p>
     );
   }
 
-  const seconds = now === null ? null : Math.floor((target - now) / 1000);
-  const show = (value) =>
-    seconds === null ? '--' : String(value).padStart(2, '0');
-
-  const units = [
-    ['Days', show(Math.floor(seconds / 86400))],
-    ['Hours', show(Math.floor(seconds / 3600) % 24)],
-    ['Minutes', show(Math.floor(seconds / 60) % 60)],
-    ['Seconds', show(seconds % 60)],
-  ];
-
   return (
-    <div
-      role="timer"
-      aria-label="Countdown to Part One, May 6, 2027"
-      className="w-full max-w-4xl"
-    >
-      <dl className="grid grid-cols-4 divide-x divide-gold/50">
-        {units.map(([label, value]) => (
-          <div key={label} className="flex flex-col-reverse px-1">
-            <dt className="mt-3 font-display text-xs font-medium hero-text text-linen min-[360px]:text-sm sm:text-lg">{label}</dt>
-            <dd className="font-display text-3xl font-medium leading-none tabular-nums text-flame drop-shadow-[0_2px_16px_rgba(0,0,0,0.9)] min-[360px]:text-4xl sm:text-6xl lg:text-7xl">
-              {value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </div>
+    <>
+      <p className="hero-title flex items-baseline justify-center gap-3 font-display font-medium leading-none sm:gap-5">
+        <span className="text-7xl tabular-nums text-flame sm:text-8xl lg:text-9xl">
+          {days ?? '--'}
+        </span>
+        <span className="text-3xl text-linen sm:text-5xl">
+          {days === 1 ? 'Day' : 'Days'}
+        </span>
+      </p>
+      <p className="hero-text mt-4 text-lg text-flame sm:mt-5 sm:text-xl">
+        until Part One opens on May&nbsp;6,&nbsp;2027
+      </p>
+    </>
   );
 }

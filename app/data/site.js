@@ -2,8 +2,9 @@
 
 export const lastChecked = 'December 29, 2026';
 
-// Midnight Eastern Time on Part One's announced US release date.
-export const partOneRelease = '2027-05-06T00:00:00-04:00';
+// Part One's announced US release date, as year-month-day. The countdown shows
+// the days left until this date in US Eastern time.
+export const partOneRelease = '2027-05-06';
 
 export const navLinks = [
   { href: '/videos', label: 'Videos' },
