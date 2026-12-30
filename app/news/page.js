@@ -1,12 +1,19 @@
+import JsonLd from '../components/JsonLd';
+import RelatedLinks from '../components/RelatedLinks';
+import { films, newsListSchema, pageSchema } from '../lib/schema';
+import { pageMetadata } from '../lib/seo';
 import NewsList, { TopStory } from '../components/NewsList';
 import { allNews, homeNews, newsNote } from '../data/news';
 import { lastChecked } from '../data/site';
 
-export const metadata = {
-  title: 'News | Resurrection of the Christ - Unofficial Fan Site',
+const page = {
+  title: 'Resurrection of the Christ News',
   description:
-    'Headlines about The Resurrection of the Christ, linked to the original reporting. An unofficial fan site.',
+    'The latest news on Mel Gibson’s Passion of the Christ sequel: release dates, cast, filming and interviews, with links to the original reporting.',
+  path: '/news',
 };
+
+export const metadata = pageMetadata(page);
 
 export default function NewsPage() {
   const topStory = homeNews[0] ?? allNews[0];
@@ -15,13 +22,21 @@ export default function NewsPage() {
 
   return (
     <main className="wrap py-12 sm:py-16">
+      <JsonLd
+        data={pageSchema({
+          ...page,
+          name: 'News',
+          type: 'CollectionPage',
+          extra: { about: films, mainEntity: newsListSchema(allNews) },
+        })}
+      />
       <div className="text-center">
-        <h1 className="text-4xl leading-tight sm:text-5xl">News</h1>
+        <h1 className="text-4xl leading-tight sm:text-5xl">Resurrection of the Christ News</h1>
         <p className="mt-3 small">{newsNote}</p>
       </div>
 
       <div className="mt-8">
-        <TopStory story={topStory} />
+        <TopStory story={topStory} headingLevel="h2" />
       </div>
 
       {years.map((year) => (
@@ -41,6 +56,7 @@ export default function NewsPage() {
         Last checked {lastChecked}. Headlines are shortened in our own words.
         Each link opens the original article.
       </p>
+      <RelatedLinks show={['cast', 'faq', 'community']} />
     </main>
   );
 }

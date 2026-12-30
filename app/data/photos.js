@@ -6,5 +6,6 @@
 export const scripturePhoto = {
   src: 'https://images.unsplash.com/photo-1768594617607-a3a159789774',
   page: 'https://unsplash.com/photos/view-through-a-stone-window-opening-to-a-distant-city-r4SXtu4iCTI',
+  alt: 'Jerusalem seen in the distance through an old stone window',
   photographer: 'George (geox3)',
 };

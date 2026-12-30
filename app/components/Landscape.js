@@ -18,7 +18,7 @@ export default function Landscape({
     <Image
       loader={unsplashLoader}
       src={photo.src}
-      alt=""
+      alt={photo.alt}
       fill
       priority={priority}
       sizes={sizes}

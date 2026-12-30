@@ -1,7 +1,10 @@
 import { Cinzel, Lora } from 'next/font/google';
+import JsonLd from './components/JsonLd';
 import SiteFooter from './components/SiteFooter';
 import SiteHeader from './components/SiteHeader';
 import UnofficialBanner from './components/UnofficialBanner';
+import { siteSchema } from './lib/schema';
+import { siteName, siteUrl } from './lib/seo';
 import './globals.css';
 
 // Headings: Cinzel, a free typeface drawn from Roman inscriptions.
@@ -18,16 +21,10 @@ const lora = Lora({
   display: 'swap',
 });
 
-const title = 'Resurrection of the Christ - Unofficial Fan Site';
-const description =
-  'An unofficial, fan-made guide to the two-part film: countdown, news, cast and scripture. Not affiliated with or endorsed by the filmmakers or studios.';
-
+// Each page sets its own title and description. These are the shared parts.
 export const metadata = {
-  metadataBase: new URL('https://resurrectionofthechrist-beta.vercel.app'),
-  title,
-  description,
-  openGraph: { title, description, url: '/', type: 'website' },
-  twitter: { card: 'summary', title, description },
+  metadataBase: new URL(siteUrl),
+  applicationName: siteName,
 };
 
 export const viewport = {
@@ -40,6 +37,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${cinzel.variable} ${lora.variable}`}>
       <body>
+        <JsonLd data={siteSchema} />
         {/* Stays on screen while scrolling, on every page */}
         <div className="sticky top-0 z-50">
           <UnofficialBanner />

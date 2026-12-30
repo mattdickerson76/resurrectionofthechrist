@@ -5,49 +5,66 @@ export const lastChecked = 'December 29, 2026';
 // Part One's announced US release date, as year-month-day. The countdown shows
 // the days left until this date in US Eastern time.
 export const partOneRelease = '2027-05-06';
+export const partTwoRelease = '2028-05-25';
 
 export const navLinks = [
   { href: '/videos', label: 'Videos' },
   { href: '/quotes', label: 'Quotes' },
   { href: '/news', label: 'News' },
   { href: '/#scripture', label: 'Scripture' },
-  { href: '/#cast', label: 'Cast' },
+  { href: '/cast', label: 'Cast' },
   { href: '/community', label: 'Community' },
   { href: '/#parts', label: 'Part 1 vs 2' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/resources', label: 'Resources' },
 ];
 
+// Shown in the phone menu and the footer, where there is more room.
+export const allLinks = [...navLinks, { href: '/faq', label: 'FAQ' }];
+
+// note is the short line on the homepage. about is the text on /cast.
+// in2004 is who played the part in The Passion of the Christ.
 export const cast = [
   {
     role: 'Jesus',
     actor: 'Jaakko Ohtonen',
     note: 'The Finnish actor succeeds Jim Caviezel in the role.',
+    in2004: 'Jim Caviezel',
+    about: 'Ohtonen is from Finland. He is known for the historical dramas The Last Kingdom and Vikings: Valhalla. Variety broke the news of his casting in October 2025, and Lionsgate released the first image of him as Jesus in May 2026.',
   },
   {
     role: 'Mary Magdalene',
     actor: 'Mariela Garriga',
     note: 'In John 20, the first to meet the risen Jesus.',
+    in2004: 'Monica Bellucci',
+    about: 'Garriga is a Cuban actress who played Marie in the last two Mission: Impossible films. In all four Gospels, Mary Magdalene is among the first to find the tomb empty.',
   },
   {
     role: 'Mary, mother of Jesus',
     actor: 'Kasia Smutniak',
     note: 'At the cross in John 19, and with the disciples in Acts 1.',
+    in2004: 'Maia Morgenstern',
+    about: 'Smutniak was born in Poland and starred in the Roman drama Domina.',
   },
   {
     role: 'Peter',
     actor: 'Pier Luigi Pasino',
     note: 'He denies Jesus three times, then runs to the empty tomb.',
+    in2004: 'Francesco De Vito',
+    about: 'Pasino is an Italian actor seen in the Netflix series The Law According to Lidia Poët. After the Resurrection, Peter is restored by Jesus beside the Sea of Galilee in John 21.',
   },
   {
     role: 'Pontius Pilate',
     actor: 'Riccardo Scamarcio',
     note: 'The Roman governor who orders the crucifixion.',
+    in2004: 'Hristo Shopov',
+    about: 'Scamarcio is an Italian film star. In Matthew 27, Pilate also agrees to a guard on the tomb.',
   },
   {
     role: 'Abraham',
     actor: 'Rupert Everett',
     note: 'The patriarch of Genesis, listed in the cast by film databases.',
+    about: 'Everett is an English actor. Variety first reported his part as undisclosed. If the listing is right, a patriarch who lived long before Jesus would fit Gibson’s talk of a story that moves beyond earthly time.',
   },
 ];
 

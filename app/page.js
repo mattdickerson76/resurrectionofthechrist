@@ -5,6 +5,7 @@ import DisqusComments from './components/DisqusComments';
 import External from './components/External';
 import GalleryGrid from './components/GalleryGrid';
 import HeroScene from './components/HeroScene';
+import JsonLd from './components/JsonLd';
 import Landscape from './components/Landscape';
 import NewsList, { TopStory } from './components/NewsList';
 import PhotoCredit from './components/PhotoCredit';
@@ -24,6 +25,17 @@ import {
   readings,
 } from './data/site';
 import { videosNote } from './data/videos';
+import { films, pageSchema } from './lib/schema';
+import { pageMetadata } from './lib/seo';
+
+const page = {
+  title: 'Resurrection of the Christ: Unofficial Mel Gibson Film Guide',
+  description:
+    'Fan guide to The Resurrection of the Christ, Mel Gibson’s Passion of the Christ sequel: release dates, cast, news, videos and scripture. Unofficial.',
+  path: '/',
+};
+
+export const metadata = pageMetadata(page);
 
 function Hero() {
   return (
@@ -38,7 +50,6 @@ function Hero() {
             alt="An open rock tomb with its round stone rolled aside, among olive trees, with the walls of ancient Jerusalem glowing at dawn"
             fill
             priority
-            quality={85}
             sizes="(max-aspect-ratio: 1/1) 150vh, 100vw"
             className="hero-image object-cover"
           />
@@ -46,15 +57,18 @@ function Hero() {
         <div className="hero-shade absolute inset-0" />
       </div>
 
-      <div className="mx-auto flex w-full max-w-[90rem] flex-1 flex-col items-center justify-between gap-52 px-5 pb-6 pt-7 text-center sm:px-8 sm:pt-9 md:gap-56">
+      <div className="mx-auto flex w-full max-w-[90rem] flex-1 flex-col items-center justify-between gap-44 px-5 pb-5 pt-6 text-center sm:px-8 md:gap-48">
         <div>
           <p className="inline-block rounded border-2 border-gold bg-pitch/90 px-4 py-2 font-bold leading-none text-gold">
             Unofficial Fan Site
           </p>
-          <h1 className="hero-title mt-5 text-4xl font-semibold leading-[1.05] min-[380px]:text-[2.6rem] sm:text-6xl xl:text-7xl 2xl:text-[5.25rem]">
+          <h1 className="hero-title mt-4 text-4xl font-semibold leading-[1.05] min-[380px]:text-[2.6rem] sm:text-6xl xl:text-7xl 2xl:text-[5.25rem]">
             Resurrection of&nbsp;the&nbsp;Christ
+            <span className="mt-2 block font-body text-base font-semibold leading-snug tracking-normal text-flame sm:text-xl">
+              A fan guide to Mel Gibson&rsquo;s two&#8209;part film
+            </span>
           </h1>
-          <p className="hero-text mt-4 text-balance text-lg italic leading-relaxed text-linen sm:mt-5 sm:text-2xl">
+          <p className="hero-text mt-2 text-balance text-lg italic leading-relaxed text-linen sm:text-xl">
             The stone is moved. The wait is nearly over.
           </p>
         </div>
@@ -65,6 +79,48 @@ function Hero() {
             Hero illustration created with AI
           </p>
         </div>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section id="about" className="wrap pt-20 sm:pt-32">
+      <div className="mx-auto max-w-3xl text-center">
+        <h2 className="section-title">About the films</h2>
+        <p className="lede mt-6">
+          <em>The Resurrection of the Christ</em> is Mel Gibson&rsquo;s sequel
+          to <em>The Passion of the Christ</em>, told in two parts. Jaakko
+          Ohtonen plays Jesus in a{' '}
+          <Link href="/cast" className="text-link">
+            new cast
+          </Link>
+          . Part One opens on May 6, 2027, and Part Two on May 25, 2028.
+        </p>
+        <p className="mt-5 leading-relaxed">
+          This unofficial fan site follows the films from the outside, with{' '}
+          <Link href="/news" className="text-link">
+            the latest news
+          </Link>
+          ,{' '}
+          <Link href="/videos" className="text-link">
+            videos and interviews
+          </Link>
+          ,{' '}
+          <Link href="/quotes" className="text-link">
+            Gibson&rsquo;s own words
+          </Link>{' '}
+          and{' '}
+          <Link href="#scripture" className="text-link">
+            the Bible passages
+          </Link>{' '}
+          behind the story. New here? Start with the{' '}
+          <Link href="/faq" className="text-link">
+            questions and answers
+          </Link>
+          .
+        </p>
       </div>
     </section>
   );
@@ -116,7 +172,7 @@ function News() {
   return (
     <section id="news" className="stone relative py-16 sm:py-24">
       <div className="wrap">
-        <h2 className="section-title text-center">Latest news</h2>
+        <h2 className="section-title text-center">Latest news on the films</h2>
         <p className="mt-3 text-center small">{newsNote}</p>
         <div className="mt-8">
           <TopStory story={topStory} />
@@ -196,7 +252,7 @@ function Scripture() {
       <Verse />
       <div className="wrap pb-24 pt-20 sm:pb-36 sm:pt-28">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="section-title">Scripture and background</h2>
+          <h2 className="section-title">The Resurrection of Jesus in Scripture</h2>
           <p className="mt-6 leading-relaxed">
             These passages tell the story from the burial to the Ascension. They
             are a reading guide, not a list of confirmed scenes.
@@ -275,6 +331,11 @@ function Cast() {
             </div>
           ))}
         </dl>
+        <p className="mt-14 text-center">
+          <Link href="/cast" className="button">
+            Meet the cast
+          </Link>
+        </p>
       </div>
     </section>
   );
@@ -356,7 +417,10 @@ function Parts() {
         </div>
         <p className="mt-12 text-center small">
           Dates are the announced US dates and can change. Last checked{' '}
-          {lastChecked}.
+          {lastChecked}.{' '}
+          <Link href="/faq" className="text-link">
+            Release dates and other questions
+          </Link>
         </p>
       </div>
     </section>
@@ -366,7 +430,9 @@ function Parts() {
 export default function Home() {
   return (
     <main>
+      <JsonLd data={pageSchema({ ...page, name: page.title, extra: { about: films } })} />
       <Hero />
+      <About />
       <Videos />
       <Quotes />
       <News />

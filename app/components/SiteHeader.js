@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { navLinks } from '../data/site';
+import { allLinks, navLinks } from '../data/site';
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -51,7 +51,7 @@ export default function SiteHeader() {
         className={`${open ? 'block' : 'hidden'} border-t border-edge xl:hidden`}
       >
         <ul className="wrap grid grid-cols-2 py-2">
-          {navLinks.map((link) => (
+          {allLinks.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}

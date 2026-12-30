@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { navLinks } from '../data/site';
+import { allLinks } from '../data/site';
 
 export default function SiteFooter() {
   return (
@@ -33,7 +33,7 @@ export default function SiteFooter() {
       <div className="wrap flex flex-col gap-6 py-10 small">
         <p>Resurrection of the Christ - Unofficial Fan Site</p>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-3">
-          {navLinks.map((link) => (
+          {allLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}

@@ -1,5 +1,6 @@
 import { videos, watchUrl } from '../data/videos';
 import External from './External';
+import VideoPlayer from './VideoPlayer';
 
 function Video({ video, large, headingLevel }) {
   const Heading = headingLevel;
@@ -12,15 +13,7 @@ function Video({ video, large, headingLevel }) {
       </Heading>
       <div className="mt-auto">
         <div className="aspect-video overflow-hidden rounded-sm bg-black ring-1 ring-gold/30">
-          <iframe
-            className="h-full w-full"
-            src={`https://www.youtube-nocookie.com/embed/${video.id}`}
-            title={video.title}
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allow="encrypted-media; picture-in-picture; fullscreen; web-share"
-            allowFullScreen
-          />
+          <VideoPlayer id={video.id} title={video.title} />
         </div>
         <p className="small mt-3 flex flex-wrap justify-between gap-x-4 gap-y-1">
           <span>Posted by {video.channel}</span>
