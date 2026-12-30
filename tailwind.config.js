@@ -10,7 +10,7 @@ module.exports = {
         gold: '#e2a94a',
         flame: '#ffd890',
         linen: '#f4eadb',
-        ash: '#b9a995',
+        ash: '#c9bba7',
       },
       fontFamily: {
         display: ['var(--font-cinzel)', 'Georgia', 'serif'],

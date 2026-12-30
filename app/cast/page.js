@@ -1,7 +1,8 @@
 import Link from 'next/link';
+import CastGrid from '../components/CastGrid';
 import JsonLd from '../components/JsonLd';
 import RelatedLinks from '../components/RelatedLinks';
-import { cast, crew, lastChecked } from '../data/site';
+import { crew, lastChecked } from '../data/site';
 import { films, pageSchema } from '../lib/schema';
 import { pageMetadata } from '../lib/seo';
 
@@ -33,30 +34,9 @@ export default function CastPage() {
         came before them, and where each character appears in the Bible.
       </p>
 
-      <ul className="mt-14 divide-y divide-edge border-y border-edge">
-        {cast.map((person) => (
-          <li
-            key={person.role}
-            className="py-9 md:grid md:grid-cols-[2fr_3fr] md:gap-12"
-          >
-            <div>
-              <h2 className="text-2xl leading-snug sm:text-3xl">
-                {person.actor}{' '}
-                <span className="mt-1 block font-body text-lg font-normal text-gold">
-                  as {person.role}
-                </span>
-              </h2>
-              {person.in2004 && (
-                <p className="small mt-3">In 2004: {person.in2004}</p>
-              )}
-            </div>
-            <div className="mt-4 space-y-3 leading-relaxed md:mt-0">
-              <p className="text-linen">{person.note}</p>
-              <p>{person.about}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-12 sm:mt-14">
+        <CastGrid detailed />
+      </div>
 
       <section className="mt-16 max-w-3xl">
         <h2 className="text-2xl sm:text-3xl">Why the cast changed</h2>

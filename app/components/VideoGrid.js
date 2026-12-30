@@ -2,19 +2,18 @@ import { videos, watchUrl } from '../data/videos';
 import External from './External';
 import VideoPlayer from './VideoPlayer';
 
-function Video({ video, large, headingLevel }) {
-  const Heading = headingLevel;
+function Video({ video, large, headingLevel: Heading }) {
   return (
-    <article className="flex h-full min-w-0 flex-col">
-      <Heading
-        className={`mb-4 ${large ? 'text-2xl leading-snug sm:text-3xl' : 'text-lg leading-snug sm:text-xl'}`}
-      >
-        {video.title}
-      </Heading>
-      <div className="mt-auto">
-        <div className="aspect-video overflow-hidden rounded-sm bg-black ring-1 ring-gold/30">
-          <VideoPlayer id={video.id} title={video.title} />
-        </div>
+    <article className="card flex h-full min-w-0 flex-col overflow-hidden">
+      <div className="aspect-video bg-black">
+        <VideoPlayer id={video.id} title={video.title} large={large} />
+      </div>
+      <div className={`flex-1 px-5 py-5 ${large ? 'sm:px-8 sm:py-7' : 'sm:px-6'}`}>
+        <Heading
+          className={large ? 'text-xl leading-snug sm:text-3xl' : 'text-xl leading-snug'}
+        >
+          {video.title}
+        </Heading>
         <p className="small mt-3 flex flex-wrap justify-between gap-x-4 gap-y-1">
           <span>Posted by {video.channel}</span>
           <External href={watchUrl(video.id)}>Watch on YouTube</External>
@@ -24,30 +23,25 @@ function Video({ video, large, headingLevel }) {
   );
 }
 
-// spacious = the roomier, fully stacked layout used on the /videos page.
-// On the homepage the first video leads, and on phones the rest sit in a row
-// that swipes sideways.
+// The first video leads at full width and the rest sit in pairs. On phones the
+// homepage puts the rest in a row that swipes sideways. spacious stacks them
+// instead, and is used on /videos.
 export default function VideoGrid({ spacious = false }) {
-  if (spacious) {
-    return (
-      <ul className="grid gap-x-12 gap-y-16 sm:gap-y-20 lg:grid-cols-2">
-        {videos.map((video, index) => (
-          <li key={video.id} className={index === 0 ? 'lg:col-span-2' : ''}>
-            <Video video={video} large={index === 0} headingLevel="h2" />
-          </li>
-        ))}
-      </ul>
-    );
-  }
-
   const [lead, ...rest] = videos;
+  const headingLevel = spacious ? 'h2' : 'h3';
   return (
     <>
-      <Video video={lead} large headingLevel="h3" />
-      <ul className="swipe mt-14 md:mt-16 md:grid-cols-2 md:gap-x-10 md:gap-y-16">
+      <Video video={lead} large headingLevel={headingLevel} />
+      <ul
+        className={
+          spacious
+            ? 'mt-6 grid gap-6 md:mt-8 md:grid-cols-2 md:gap-8'
+            : 'swipe mt-6 md:mt-8 md:grid-cols-2 md:gap-8'
+        }
+      >
         {rest.map((video) => (
           <li key={video.id}>
-            <Video video={video} headingLevel="h3" />
+            <Video video={video} headingLevel={headingLevel} />
           </li>
         ))}
       </ul>

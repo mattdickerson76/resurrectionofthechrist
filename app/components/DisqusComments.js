@@ -70,6 +70,7 @@ export default function DisqusComments({ lazy = false }) {
 
   return (
     <div
+      id="comments"
       ref={box}
       className="min-h-[24rem] rounded border border-edge bg-tomb px-4 py-6 sm:px-8 sm:py-8"
     >

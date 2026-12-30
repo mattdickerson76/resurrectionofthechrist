@@ -53,6 +53,9 @@ export default function Countdown() {
 
   return (
     <>
+      <p className="hero-text mb-2 text-balance text-base italic leading-relaxed text-linen sm:text-2xl">
+        The stone is moved. The wait is nearly over.
+      </p>
       <p className="hero-title flex items-baseline justify-center gap-3 font-display font-medium leading-none sm:gap-5">
         <span className="text-7xl tabular-nums text-flame sm:text-8xl lg:text-9xl">
           {days ?? '--'}
@@ -61,7 +64,8 @@ export default function Countdown() {
           {days === 1 ? 'Day' : 'Days'}
         </span>
       </p>
-      <p className="hero-text mt-4 text-lg text-flame sm:mt-5 sm:text-xl">
+      <div className="light-line mt-4 w-72 sm:mt-5 sm:w-[28rem]" />
+      <p className="hero-text mt-4 text-lg font-semibold text-flame sm:text-xl">
         until Part One opens on May&nbsp;6,&nbsp;2027
       </p>
     </>

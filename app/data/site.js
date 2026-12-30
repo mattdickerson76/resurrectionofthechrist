@@ -7,26 +7,39 @@ export const lastChecked = 'December 29, 2026';
 export const partOneRelease = '2027-05-06';
 export const partTwoRelease = '2028-05-25';
 
+// The top menu.
 export const navLinks = [
-  { href: '/videos', label: 'Videos' },
-  { href: '/quotes', label: 'Quotes' },
+  { href: '/', label: 'Home' },
   { href: '/news', label: 'News' },
-  { href: '/#scripture', label: 'Scripture' },
+  { href: '/videos', label: 'Videos' },
   { href: '/cast', label: 'Cast' },
+  { href: '/quotes', label: 'Quotes' },
+  { href: '/#scripture', label: 'Scripture' },
+  { href: '/faq', label: 'FAQ' },
   { href: '/community', label: 'Community' },
+];
+
+// The phone menu and the footer have more room, so they also show these.
+export const allLinks = [
+  ...navLinks,
   { href: '/#parts', label: 'Part 1 vs 2' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/resources', label: 'Resources' },
+  { href: '/#signup', label: 'Email updates' },
 ];
 
-// Shown in the phone menu and the footer, where there is more room.
-export const allLinks = [...navLinks, { href: '/faq', label: 'FAQ' }];
+// EMAIL SIGNUP. Paste the address your form service gives you, for example
+// 'https://formspree.io/f/abcdwxyz'. While this is empty, the form shows but
+// tells visitors that signups are not open yet.
+export const signupEndpoint = '';
 
 // note is the short line on the homepage. about is the text on /cast.
-// in2004 is who played the part in The Passion of the Christ.
+// in2004 is who played the part in The Passion of the Christ. icon is a drawing
+// from components/Icon.js.
 export const cast = [
   {
     role: 'Jesus',
+    icon: 'cross',
     actor: 'Jaakko Ohtonen',
     note: 'The Finnish actor succeeds Jim Caviezel in the role.',
     in2004: 'Jim Caviezel',
@@ -34,6 +47,7 @@ export const cast = [
   },
   {
     role: 'Mary Magdalene',
+    icon: 'jar',
     actor: 'Mariela Garriga',
     note: 'In John 20, the first to meet the risen Jesus.',
     in2004: 'Monica Bellucci',
@@ -41,6 +55,7 @@ export const cast = [
   },
   {
     role: 'Mary, mother of Jesus',
+    icon: 'star',
     actor: 'Kasia Smutniak',
     note: 'At the cross in John 19, and with the disciples in Acts 1.',
     in2004: 'Maia Morgenstern',
@@ -48,6 +63,7 @@ export const cast = [
   },
   {
     role: 'Peter',
+    icon: 'key',
     actor: 'Pier Luigi Pasino',
     note: 'He denies Jesus three times, then runs to the empty tomb.',
     in2004: 'Francesco De Vito',
@@ -55,6 +71,7 @@ export const cast = [
   },
   {
     role: 'Pontius Pilate',
+    icon: 'column',
     actor: 'Riccardo Scamarcio',
     note: 'The Roman governor who orders the crucifixion.',
     in2004: 'Hristo Shopov',
@@ -62,6 +79,7 @@ export const cast = [
   },
   {
     role: 'Abraham',
+    icon: 'tent',
     actor: 'Rupert Everett',
     note: 'The patriarch of Genesis, listed in the cast by film databases.',
     about: 'Everett is an English actor. Variety first reported his part as undisclosed. If the listing is right, a patriarch who lived long before Jesus would fit Gibson’s talk of a story that moves beyond earthly time.',
@@ -77,36 +95,43 @@ export const crew = [
 export const readings = [
   {
     moment: 'The burial',
+    icon: 'sealed',
     ref: 'John 19:38-42',
     text: 'Joseph of Arimathea and Nicodemus lay the body in a new tomb in a garden.',
   },
   {
     moment: 'Among the dead',
+    icon: 'descent',
     ref: '1 Peter 3:18-20',
     text: 'A short, much-debated passage behind the tradition that Christ descended to the dead.',
   },
   {
     moment: 'The empty tomb',
+    icon: 'open',
     ref: 'Mark 16:1-8',
     text: 'Three women arrive at sunrise and find the stone already rolled away.',
   },
   {
     moment: 'In the garden',
+    icon: 'olive',
     ref: 'John 20:11-18',
     text: 'Mary Magdalene mistakes Jesus for the gardener until he says her name.',
   },
   {
     moment: 'The road to Emmaus',
+    icon: 'road',
     ref: 'Luke 24:13-35',
     text: 'Two travelers walk beside a stranger and recognize him as he breaks bread.',
   },
   {
     moment: 'Thomas',
+    icon: 'hand',
     ref: 'John 20:24-29',
     text: 'The disciple who asked for proof is invited to touch the wounds.',
   },
   {
     moment: 'The Ascension',
+    icon: 'ascend',
     ref: 'Acts 1:1-11',
     text: 'Forty days on, Jesus is taken up. Both films are dated to open on Ascension Day.',
   },

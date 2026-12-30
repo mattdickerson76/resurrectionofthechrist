@@ -1,4 +1,5 @@
 import JsonLd from '../components/JsonLd';
+import Prompts from '../components/Prompts';
 import RelatedLinks from '../components/RelatedLinks';
 import { films, pageSchema } from '../lib/schema';
 import { pageMetadata } from '../lib/seo';
@@ -28,6 +29,9 @@ export default function CommunityPage() {
       <p className="mb-10 mt-8 max-w-3xl border-l-2 border-gold pl-5 text-lg leading-relaxed text-linen sm:mb-12 sm:text-xl sm:leading-relaxed">
         {communityNote}
       </p>
+      <div className="mb-10 sm:mb-12">
+        <Prompts headingLevel="h2" />
+      </div>
       <DisqusComments />
       <RelatedLinks show={['quotes', 'scripture', 'faq']} />
     </main>

@@ -1,46 +1,51 @@
 import External from './External';
+import Icon from './Icon';
 import { formatDate } from '../data/news';
 
-// The large headline above the list.
-export function TopStory({ story, headingLevel: Heading = 'h3' }) {
+function Meta({ story }) {
   return (
-    <div className="border-y border-gold/50 py-6 text-center sm:py-8">
-      <p className="small">
-        <time dateTime={story.date}>{formatDate(story.date)}</time>{' '}
-        <span className="font-semibold text-gold">{story.source}</span>
-      </p>
-      <Heading className="mx-auto mt-2 max-w-4xl font-body text-2xl font-bold leading-tight sm:text-4xl sm:leading-tight">
-        <External
-          href={story.url}
-          className="underline decoration-gold/60 decoration-2 underline-offset-4 transition-colors hover:text-flame"
-        >
-          {story.title}
-        </External>
-      </Heading>
-    </div>
+    <p className="small flex flex-wrap items-baseline gap-x-3">
+      <span className="font-bold text-gold">{story.source}</span>
+      <time dateTime={story.date}>{formatDate(story.date)}</time>
+    </p>
   );
 }
 
-// Compact links: date, source, headline. One column on phones, two on desktop.
-// Read down the first column, then the second.
-export default function NewsList({ stories }) {
+// The large card above the others.
+export function TopStory({ story, headingLevel: Heading = 'h3' }) {
   return (
-    <ul className="lg:columns-2 lg:gap-14">
-      {stories.map((story) => (
-        <li key={story.url} className="break-inside-avoid py-2 leading-snug lg:py-1.5">
-          <time
-            dateTime={story.date}
-            className="whitespace-nowrap text-sm text-ash"
-          >
-            {formatDate(story.date)}
-          </time>{' '}
-          <span className="text-sm font-semibold text-gold">
-            {story.source}
-          </span>{' '}
-          <span aria-hidden="true">—</span>{' '}
+    <article className="card card-link group flex items-center justify-between gap-6 px-6 py-8 sm:px-10 sm:py-11">
+      <div>
+        <Meta story={story} />
+        <Heading className="mt-3 max-w-4xl font-body text-2xl font-bold leading-tight sm:text-4xl sm:leading-tight">
           <External href={story.url} className="news-link">
             {story.title}
           </External>
+        </Heading>
+      </div>
+      <Icon name="out" className="card-arrow hidden h-10 w-10 sm:block" />
+    </article>
+  );
+}
+
+// Compact cards. The whole card is the link.
+export default function NewsList({ stories }) {
+  return (
+    <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+      {stories.map((story) => (
+        <li
+          key={story.url}
+          className="card card-link group flex items-start justify-between gap-3 px-5 py-4"
+        >
+          <div>
+            <Meta story={story} />
+            <p className="mt-1.5 text-[1.0625rem] font-semibold leading-snug">
+              <External href={story.url} className="news-link">
+                {story.title}
+              </External>
+            </p>
+          </div>
+          <Icon name="out" className="card-arrow mt-0.5 h-5 w-5" />
         </li>
       ))}
     </ul>

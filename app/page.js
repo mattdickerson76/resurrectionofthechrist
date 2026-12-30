@@ -1,14 +1,18 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import CastGrid from './components/CastGrid';
 import Countdown from './components/Countdown';
 import DisqusComments from './components/DisqusComments';
+import EmailSignup from './components/EmailSignup';
 import External from './components/External';
 import GalleryGrid from './components/GalleryGrid';
 import HeroScene from './components/HeroScene';
+import Icon from './components/Icon';
 import JsonLd from './components/JsonLd';
 import Landscape from './components/Landscape';
 import NewsList, { TopStory } from './components/NewsList';
 import PhotoCredit from './components/PhotoCredit';
+import Prompts from './components/Prompts';
 import QuoteList from './components/QuoteList';
 import VideoGrid from './components/VideoGrid';
 import { galleryNote, images } from './data/gallery';
@@ -16,12 +20,10 @@ import { allNews, homeNews, newsNote } from './data/news';
 import { scripturePhoto } from './data/photos';
 import { quotesNote } from './data/quotes';
 import {
-  cast,
   communityNote,
   comparison,
   crew,
   lastChecked,
-  questions,
   readings,
 } from './data/site';
 import { videosNote } from './data/videos';
@@ -57,20 +59,21 @@ function Hero() {
         <div className="hero-shade absolute inset-0" />
       </div>
 
-      <div className="mx-auto flex w-full max-w-[90rem] flex-1 flex-col items-center justify-between gap-44 px-5 pb-5 pt-6 text-center sm:px-8 md:gap-48">
-        <div>
-          <p className="inline-block rounded border-2 border-gold bg-pitch/90 px-4 py-2 font-bold leading-none text-gold">
-            Unofficial Fan Site
+      <div className="mx-auto flex w-full max-w-[90rem] flex-1 flex-col items-center justify-between gap-36 px-5 pb-6 pt-5 text-center sm:px-8 sm:pt-7 md:gap-40">
+        <div className="flex flex-col items-center">
+          <p className="flex flex-col overflow-hidden rounded border-2 border-gold bg-pitch/90 font-semibold leading-tight text-linen sm:flex-row">
+            <strong className="bg-gold px-4 py-2 font-bold text-pitch">
+              Unofficial Fan Site
+            </strong>
+            <span className="px-4 py-2">Made by fans, not by the studio</span>
           </p>
-          <h1 className="hero-title mt-4 text-4xl font-semibold leading-[1.05] min-[380px]:text-[2.6rem] sm:text-6xl xl:text-7xl 2xl:text-[5.25rem]">
+          <h1 className="hero-title mt-5 text-4xl font-semibold leading-[1.05] min-[380px]:text-[2.6rem] sm:text-6xl xl:text-7xl 2xl:text-[5.25rem]">
             Resurrection of&nbsp;the&nbsp;Christ
-            <span className="mt-2 block font-body text-base font-semibold leading-snug tracking-normal text-flame sm:text-xl">
+            <span className="light-line mx-auto mt-3 block w-56 sm:mt-4 sm:w-96" />
+            <span className="mt-3 block font-body text-base font-semibold leading-snug tracking-normal text-flame sm:text-2xl">
               A fan guide to Mel Gibson&rsquo;s two&#8209;part film
             </span>
           </h1>
-          <p className="hero-text mt-2 text-balance text-lg italic leading-relaxed text-linen sm:text-xl">
-            The stone is moved. The wait is nearly over.
-          </p>
         </div>
 
         <div className="flex w-full flex-col items-center">
@@ -86,7 +89,7 @@ function Hero() {
 
 function About() {
   return (
-    <section id="about" className="wrap pt-20 sm:pt-32">
+    <section id="about" className="wrap pt-20 sm:pt-28">
       <div className="mx-auto max-w-3xl text-center">
         <h2 className="section-title">About the films</h2>
         <p className="lede mt-6">
@@ -128,9 +131,9 @@ function About() {
 
 function Videos() {
   return (
-    <section id="videos" className="section">
+    <section id="videos" className="pb-20 pt-4 sm:pb-32">
       <div className="wrap">
-        <div className="mb-12 grid gap-6 sm:mb-20 lg:grid-cols-2 lg:items-end lg:gap-16">
+        <div className="mb-10 grid gap-6 sm:mb-14 lg:grid-cols-2 lg:items-end lg:gap-16">
           <h2 className="section-title">Videos &amp; Interviews</h2>
           <p className="small border-l-2 border-gold pl-5 text-linen">
             {videosNote}
@@ -177,11 +180,11 @@ function News() {
         <div className="mt-8">
           <TopStory story={topStory} />
         </div>
-        <div className="mt-5">
+        <div className="mt-3 sm:mt-4">
           <NewsList stories={stories} />
         </div>
         <p className="mt-8 text-center">
-          <Link href="/news" className="text-link font-bold">
+          <Link href="/news" className="button">
             See all {allNews.length} headlines
           </Link>
         </p>
@@ -258,25 +261,33 @@ function Scripture() {
             are a reading guide, not a list of confirmed scenes.
           </p>
         </div>
-        <ol className="mt-16 grid gap-x-16 gap-y-10 sm:gap-y-16 md:grid-cols-2 lg:gap-x-28">
+        <ol className="mt-14 grid gap-x-16 md:grid-cols-2 lg:gap-x-24">
           {readings.map((reading, index) => (
             <li
               key={reading.ref}
               className={
                 index === readings.length - 1 && index % 2 === 0
-                  ? 'md:col-span-2 md:mx-auto md:max-w-xl md:text-center'
+                  ? 'md:col-span-2 md:mx-auto md:w-1/2'
                   : ''
               }
             >
-              <h3 className="text-xl sm:text-2xl">{reading.moment}</h3>
-              <p className="mt-2 leading-relaxed">{reading.text}</p>
-              <p className="mt-2">
-                <External
-                  href={`https://www.biblegateway.com/passage/?search=${encodeURIComponent(reading.ref)}&version=KJV`}
-                >
-                  Read {reading.ref}
-                </External>
-              </p>
+              <div className="light-line" />
+              <div className="flex gap-5 py-8 sm:gap-6 sm:py-10">
+                <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-gold/50 bg-tomb text-gold">
+                  <Icon name={reading.icon} className="h-9 w-9" />
+                </span>
+                <div>
+                  <h3 className="text-xl sm:text-2xl">{reading.moment}</h3>
+                  <p className="mt-2 leading-relaxed">{reading.text}</p>
+                  <p className="mt-2">
+                    <External
+                      href={`https://www.biblegateway.com/passage/?search=${encodeURIComponent(reading.ref)}&version=KJV`}
+                    >
+                      Read {reading.ref}
+                    </External>
+                  </p>
+                </div>
+              </div>
             </li>
           ))}
         </ol>
@@ -286,43 +297,14 @@ function Scripture() {
 }
 
 function Cast() {
-  const [lead, ...others] = cast;
   return (
     <section id="cast" className="section stone">
       <div className="wrap">
         <h2 className="section-title text-center">Cast and characters</h2>
-        <dl className="mt-20">
-          <div className="mx-auto max-w-3xl text-center">
-            <dt className="text-lg text-gold sm:text-xl">{lead.role}</dt>
-            <dd className="mt-2">
-              <span className="block font-display text-4xl font-medium leading-tight text-linen sm:text-6xl">
-                {lead.actor}
-              </span>
-              <span className="mt-5 block">{lead.note}</span>
-            </dd>
-          </div>
-          <div className="mx-auto mt-20 max-w-4xl space-y-10">
-            {others.map((person) => (
-              <div
-                key={person.role}
-                className="text-center sm:grid sm:grid-cols-2 sm:gap-10 sm:text-left"
-              >
-                <dt className="text-gold sm:pt-1.5 sm:text-right">
-                  {person.role}
-                </dt>
-                <dd>
-                  <span className="block font-display text-xl font-medium leading-tight text-linen sm:text-2xl">
-                    {person.actor}
-                  </span>
-                  <span className="mx-auto mt-2 block max-w-xs small sm:mx-0">
-                    {person.note}
-                  </span>
-                </dd>
-              </div>
-            ))}
-          </div>
-        </dl>
-        <div className="light-line mx-auto mt-20 max-w-4xl" />
+        <div className="mt-12 sm:mt-16">
+          <CastGrid />
+        </div>
+        <div className="light-line mx-auto mt-14 max-w-4xl sm:mt-16" />
         <dl className="mx-auto grid max-w-4xl gap-6 pt-10 text-center sm:grid-cols-3">
           {crew.map((person) => (
             <div key={person.job}>
@@ -350,18 +332,9 @@ function Community() {
           Questions to take to your friends, your parish or your group chat.
           Believers, skeptics and film lovers are all welcome here.
         </p>
-        <ul className="mt-16 space-y-12">
-          {questions.map((question, index) => (
-            <li
-              key={question}
-              className={`max-w-2xl text-pretty text-xl italic leading-relaxed text-linen sm:text-3xl sm:leading-relaxed ${
-                index % 2 === 1 ? 'lg:ml-auto lg:text-right' : ''
-              }`}
-            >
-              {question}
-            </li>
-          ))}
-        </ul>
+        <div className="mt-12 sm:mt-14">
+          <Prompts />
+        </div>
         <p className="mb-6 mt-16 max-w-3xl leading-relaxed sm:mt-20">
           {communityNote}
         </p>
@@ -433,6 +406,7 @@ export default function Home() {
       <JsonLd data={pageSchema({ ...page, name: page.title, extra: { about: films } })} />
       <Hero />
       <About />
+      <EmailSignup />
       <Videos />
       <Quotes />
       <News />

@@ -39,7 +39,7 @@ export default function RootLayout({ children }) {
       <body>
         <JsonLd data={siteSchema} />
         {/* Stays on screen while scrolling, on every page */}
-        <div className="sticky top-0 z-50">
+        <div className="sticky top-0 z-50 shadow-[0_10px_30px_rgba(7,5,4,0.85)]">
           <UnofficialBanner />
           <SiteHeader />
         </div>

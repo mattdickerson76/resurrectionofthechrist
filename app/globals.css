@@ -7,7 +7,7 @@
     color-scheme: dark;
     scroll-behavior: smooth;
     /* Keeps section headings clear of the sticky header */
-    scroll-padding-top: 7rem;
+    scroll-padding-top: 9rem;
   }
 
   body {
@@ -37,7 +37,7 @@
   }
 
   .section {
-    @apply relative py-20 sm:py-40;
+    @apply relative py-20 sm:py-32;
   }
 
   .section-title {
@@ -70,9 +70,77 @@
     @apply text-gold underline decoration-gold/40 underline-offset-4 transition-colors hover:text-flame hover:decoration-flame;
   }
 
-  /* News headlines. Links already opened turn dimmer. */
+  /* CARDS. The base panel for news, videos and cast. */
+  .card {
+    @apply relative rounded-md border border-edge bg-tomb transition duration-200;
+  }
+
+  .card:hover {
+    border-color: rgba(226, 169, 74, 0.75);
+    box-shadow: 0 12px 36px -14px rgba(226, 169, 74, 0.45);
+  }
+
+  /* A card that is one big link: it lifts, warms and turns its arrow gold */
+  .card-link:hover {
+    @apply -translate-y-0.5;
+    background-color: #21160c;
+  }
+
+  .card-arrow {
+    @apply shrink-0 text-gold/60 transition duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-flame;
+  }
+
+  /* Headline link. ::after stretches it over the whole card. Links already
+     opened turn dimmer. */
   .news-link {
-    @apply font-semibold text-linen underline decoration-gold/40 underline-offset-[3px] transition-colors visited:text-ash hover:text-flame hover:decoration-flame;
+    @apply text-linen transition-colors visited:text-ash group-hover:text-flame;
+  }
+
+  .news-link::after {
+    @apply absolute inset-0 rounded-md;
+    content: '';
+  }
+
+  .nav-link {
+    @apply whitespace-nowrap border-b-2 border-transparent py-2 text-base text-linen transition-colors hover:border-gold hover:text-flame;
+  }
+
+  .nav-link[aria-current='page'] {
+    @apply border-gold font-semibold text-gold;
+  }
+
+  /* The lit stone niche at the top of a cast card */
+  .cast-niche {
+    height: 10rem;
+    background: radial-gradient(ellipse 60% 95% at 50% 100%, rgba(226, 169, 74, 0.34), transparent 100%);
+    border-bottom: 1px solid rgba(226, 169, 74, 0.35);
+  }
+
+  .arch {
+    width: 6.5rem;
+    height: 8.25rem;
+    border: 1px solid rgba(226, 169, 74, 0.7);
+    border-bottom: 0;
+    border-radius: 999px 999px 0 0;
+    background: linear-gradient(180deg, #2c1c0d, #140d07);
+  }
+
+  /* Discussion questions */
+  .prompt {
+    @apply rounded-md border-2 border-gold/60 transition duration-200;
+    background: linear-gradient(160deg, #3a2410, #1a1009 70%);
+  }
+
+  .prompt:hover {
+    @apply border-flame;
+    box-shadow: 0 14px 40px -14px rgba(226, 169, 74, 0.55);
+  }
+
+  .signup {
+    @apply rounded-md border-2 border-gold;
+    background:
+      radial-gradient(ellipse 70% 120% at 0% 0%, rgba(226, 169, 74, 0.26), transparent 100%),
+      #140d07;
   }
 
   /* Without this, browsers paint a white box behind Disqus on a dark site */
@@ -81,7 +149,11 @@
   }
 
   .button {
-    @apply inline-block rounded bg-gold px-7 py-3.5 font-bold text-pitch transition-colors hover:bg-flame;
+    @apply inline-block rounded bg-gold px-7 py-3.5 font-bold text-pitch transition duration-200 hover:bg-flame;
+  }
+
+  .button:hover {
+    box-shadow: 0 0 0 3px rgba(226, 169, 74, 0.35), 0 8px 28px -6px rgba(226, 169, 74, 0.6);
   }
 
   /* A thin line of light that fades at both ends */
@@ -120,8 +192,8 @@
       rgba(7, 5, 4, 0.42) 34%,
       rgba(7, 5, 4, 0.04) 47%,
       rgba(7, 5, 4, 0.04) 60%,
-      rgba(7, 5, 4, 0.6) 74%,
-      rgba(7, 5, 4, 0.9) 88%,
+      rgba(7, 5, 4, 0.74) 71%,
+      rgba(7, 5, 4, 0.92) 86%,
       #070504 100%
     );
   }
@@ -145,9 +217,9 @@
           rgba(7, 5, 4, 0.72) 0%,
           rgba(7, 5, 4, 0.4) 22%,
           rgba(7, 5, 4, 0.06) 37%,
-          rgba(7, 5, 4, 0.04) 56%,
-          rgba(7, 5, 4, 0.5) 71%,
-          rgba(7, 5, 4, 0.8) 85%,
+          rgba(7, 5, 4, 0.06) 50%,
+          rgba(7, 5, 4, 0.55) 66%,
+          rgba(7, 5, 4, 0.82) 84%,
           #070504 100%
         );
     }
