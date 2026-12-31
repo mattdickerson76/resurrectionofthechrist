@@ -3,10 +3,10 @@ import Link from 'next/link';
 import CastGrid from './components/CastGrid';
 import Countdown from './components/Countdown';
 import DisqusComments from './components/DisqusComments';
-import EmailSignup from './components/EmailSignup';
 import External from './components/External';
 import GalleryGrid from './components/GalleryGrid';
 import HeroScene from './components/HeroScene';
+import GuideSignup from './components/GuideSignup';
 import Icon from './components/Icon';
 import JsonLd from './components/JsonLd';
 import Landscape from './components/Landscape';
@@ -406,7 +406,7 @@ export default function Home() {
       <JsonLd data={pageSchema({ ...page, name: page.title, extra: { about: films } })} />
       <Hero />
       <About />
-      <EmailSignup />
+      <GuideSignup />
       <Videos />
       <Quotes />
       <News />

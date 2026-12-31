@@ -143,6 +143,32 @@
       #140d07;
   }
 
+  /* The free guide, shown as a gift card beside the signup form */
+  .gift {
+    @apply rounded-md border border-gold/50;
+    background: radial-gradient(ellipse 80% 60% at 50% 35%, #2c1c0d, #0b0705 100%);
+  }
+
+  /* Three arches that brighten from the sealed tomb to the open one */
+  .three-days .arch {
+    @apply text-gold/50;
+    width: min(5.75rem, 29%);
+    height: 7.5rem;
+    border-color: rgba(226, 169, 74, 0.35);
+  }
+
+  .three-days .arch:nth-child(2) {
+    @apply text-gold/70;
+    background: #070504;
+  }
+
+  .three-days .arch:nth-child(3) {
+    @apply text-pitch;
+    border-color: #ffd890;
+    background: radial-gradient(ellipse 90% 80% at 50% 70%, #fff4d6, #ffd890 45%, #e2a94a);
+    box-shadow: 0 0 44px 4px rgba(255, 216, 144, 0.4);
+  }
+
   /* Without this, browsers paint a white box behind Disqus on a dark site */
   #disqus_thread {
     color-scheme: light;

@@ -1,9 +1,27 @@
 import Link from 'next/link';
+import { footerCopy } from '../data/guide';
 import { allLinks } from '../data/site';
+import GuideForm from './GuideForm';
 
 export default function SiteFooter() {
   return (
     <footer>
+      <div className="border-t border-gold/40 bg-tomb">
+        <div className="wrap grid gap-6 py-12 sm:py-14 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <div>
+            <h2 className="text-2xl leading-tight sm:text-3xl">
+              {footerCopy.headline}
+            </h2>
+            <p className="mt-3 leading-relaxed text-linen">
+              {footerCopy.subheadline}
+            </p>
+          </div>
+          <div>
+            <GuideForm button={footerCopy.button} />
+            <p className="small mt-3">{footerCopy.disclaimer}</p>
+          </div>
+        </div>
+      </div>
       <div id="disclaimer" className="bg-gold text-pitch">
         <div className="wrap grid gap-6 py-14 sm:py-16 lg:grid-cols-[2fr_3fr] lg:gap-20">
           <h2 className="text-3xl leading-tight text-pitch sm:text-4xl">

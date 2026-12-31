@@ -1,4 +1,4 @@
-// News links live in news.js. Most other text you may update is in this file.
+// News links live in news.js, and the updates signup in guide.js. Most other text you may update is in this file.
 
 export const lastChecked = 'December 29, 2026';
 
@@ -25,13 +25,8 @@ export const allLinks = [
   { href: '/#parts', label: 'Part 1 vs 2' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/resources', label: 'Resources' },
-  { href: '/#signup', label: 'Email updates' },
+  { href: '/#guide', label: 'Film updates' },
 ];
-
-// EMAIL SIGNUP. Paste the address your form service gives you, for example
-// 'https://formspree.io/f/abcdwxyz'. While this is empty, the form shows but
-// tells visitors that signups are not open yet.
-export const signupEndpoint = '';
 
 // note is the short line on the homepage. about is the text on /cast.
 // in2004 is who played the part in The Passion of the Christ. icon is a drawing
